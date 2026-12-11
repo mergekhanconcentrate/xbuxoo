@@ -1,0 +1,87 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+Project Signal - V/MA Exploratory Rolling Stability Report
+Python: 3.13.14
+Packages: numpy==2.5.1, pandas==3.0.5, scipy==1.18.0, statsmodels==0.14.6, matplotlib==3.11.1
+Source: existing aligned Tiingo adjClose data (data/v_ma_prices.csv)
+Source SHA-256: fad8435aa808cb11d76b131c341aacfede0d3168a4034b2fafcdbbb44b173670
+Source sample: 2015-01-02 through 2025-12-31; observations=2766
+Validation passed: provenance/hash, parsed ordered daily dates, no duplicates/missing/infinite values, positive prices.
+
+Methodology (exploratory only):
+Natural logarithms; log(V_t) = alpha + beta * log(MA_t) + residual_t.
+OLS with intercept is refitted independently within each rolling window using NumPy.
+Pre-specified window: 1260 observations (approximately five trading years).
+Pre-specified step: 21 observations (approximately one trading month).
+The first window starts at the first observation; subsequent starts advance by exactly 21 observations.
+Only complete windows on this fixed grid are evaluated; no off-grid final window is added.
+Source observations after the last evaluated window: 15.
+Adjacent windows share 1239 observations (98.333333% overlap).
+Engle-Granger: coint(log_V, log_MA, trend="c", autolag="aic"); maxlag=None and method="aeg" defaults.
+H0: log_V and log_MA are not cointegrated.
+Nominal reference level: 5%; reject indicator means raw p-value < 0.05 only.
+No multiple-testing correction across rolling windows is performed.
+Window length, step, dates and specification are not optimized against results.
+
+Summary statistics:
+Total rolling windows: 72
+First rolling window: 2015-01-02 through 2020-01-03; observations=1260
+Last rolling window: 2020-12-03 through 2025-12-09; observations=1260
+Minimum p-value: 0.00015586531422683171
+Maximum p-value: 0.10649428237233982
+Median p-value: 0.0031898589594751073
+Windows with nominal p < 0.05: 66 / 72
+Proportion with nominal p < 0.05: 0.9166666666666666 (91.666667%)
+First window end date with nominal p < 0.05: 2020-03-05
+Longest consecutive block with nominal p < 0.05: 49 evaluated windows
+Final consecutive block with nominal p < 0.05: 49 evaluated windows
+Minimum beta: 0.778673328192077
+Maximum beta: 0.9835797821004921
+Median beta: 0.8133938249112223
+First-window beta: 0.8158533903206585
+Last-window beta: 0.9770247900069735
+Beta range width: 0.2049064539084151
+
+Chronology of consecutive nominal decisions (window END dates, not proven regimes):
+2020-01-03 through 2020-02-04: p >= 0.05; 2 consecutive evaluated windows.
+2020-03-05 through 2021-07-06: p < 0.05; 17 consecutive evaluated windows.
+2021-08-04 through 2021-11-02: p >= 0.05; 4 consecutive evaluated windows.
+2021-12-02 through 2025-12-09: p < 0.05; 49 consecutive evaluated windows.
+
+Descriptive interpretation:
+Nominal rejection occurs in separate blocks with interruptions; the category does not mean most windows lack evidence or that a structural break is proven.
+There are 2 consecutive blocks below nominal 0.05 and 3 changes of nominal decision.
+Nominal rejection occurs in 66 of 72 windows, including the final 49 consecutive evaluations; persistence within these blocks must be distinguished from the interruptions.
+Rolling beta varies from 0.778673328192077 to 0.9835797821004921, with median 0.8133938249112223.
+Beta moves from 0.8158533903206585 in the first window to 0.9770247900069735 in the last; net change=0.161171399686315.
+This coefficient path describes variation in the fitted elasticity; it is not a formal parameter-stability test.
+Each window refits alpha and beta; recurring low p-values do not establish one constant full-period relationship or hedge coefficient.
+No structural-break date is inferred from the minimum p-value, and no historical trading period is selected.
+
+Methodological caveats:
+- Rolling windows overlap heavily; their p-values and fitted coefficients are dependent.
+- Repeated p < 0.05 does not constitute independent repeated evidence or confirmed cointegration regimes.
+- The fraction below 0.05 is descriptive, not a probability of true cointegration or a trading success rate.
+- This is exploratory analysis selected after screening, not independent confirmation or out-of-sample validation.
+- Engle-Granger assumes I(1) inputs; earlier level/difference diagnostics do not prove this assumption for every window.
+- Statistical power, deterministic terms, AIC lag selection and window composition affect p-values.
+- Nominal decisions and beta variation alone do not prove a structural break or its date.
+- This analysis must not be used to retroactively choose a profitable historical period.
+- Full-sample and rolling evidence do not establish future profitability; beta is not automatically a share hedge ratio.
+- The prior four-pair adjustments remain unchanged; this diagnostic does not override their failure to reject at 5%.
+- No Z-scores, trading signals, backtests, strategy thresholds or new pairs are produced.
+
+Warnings/errors:
+None during statistical calculation or plotting.
+
+Files generated:
+- results/v_ma_rolling_stability.csv
+- results/v_ma_rolling_cointegration_pvalue.png
+- results/v_ma_rolling_beta.png
+- results/v_ma_rolling_stability_report.txt
+
+Final descriptive classification:
+C. intermittent / unstable evidence
+Nominal rejection occurs in separate blocks with interruptions; the category does not mean most windows lack evidence or that a structural break is proven.
+Read this label alongside the 66/72 nominal rejections, the final 49-window block, and the changing beta; it does not erase persistent nominal evidence within blocks.
+The category describes the observed run pattern, not a formal statistical decision or proof of stability.
+Review this evidence before deciding whether V/MA should continue as an exploratory trading candidate or another pre-specified economically justified pair should be considered; neither decision is implemented.

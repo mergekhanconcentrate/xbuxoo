@@ -1,0 +1,5 @@
+pair,family_size,alpha,raw_pvalue,nominal_reject_at_5pct,bonferroni_adjusted_pvalue,bonferroni_reject_at_5pct,holm_adjusted_pvalue,holm_reject_at_5pct,fdr_bh_adjusted_pvalue,fdr_bh_reject_at_5pct
+V/MA,4,0.05,0.012626135739634736,True,0.05050454295853894,False,0.05050454295853894,False,0.05050454295853894,False
+XOM/CVX,4,0.05,0.7577169693609,False,1.0,False,1.0,False,0.8323762944364801,False
+HD/LOW,4,0.05,0.12559735688309787,False,0.5023894275323915,False,0.3767920706492936,False,0.25119471376619573,False
+UPS/FDX,4,0.05,0.8323762944364801,False,1.0,False,1.0,False,0.8323762944364801,False

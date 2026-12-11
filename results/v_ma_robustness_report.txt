@@ -1,0 +1,240 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+Project Signal - Focused V/MA Robustness Review
+Python: 3.13.14
+Packages: numpy==2.5.1, pandas==3.0.5, scipy==1.18.0, statsmodels==0.14.6, matplotlib==3.11.1
+Screening source: results/candidate_pair_cointegration_summary.csv
+Screening SHA-256: 2135a47c563b98a2e7416c3e15101b5bfd2502fe1b1061488ed657f0b3e49b84
+Prices: data/v_ma_prices.csv (existing aligned Tiingo adjusted-close data)
+Price SHA-256: fad8435aa808cb11d76b131c341aacfede0d3168a4034b2fafcdbbb44b173670
+Validation passed: provenance, hash, sample, ordered/unique dates, finite/missing-free positive prices.
+Only saved screening p-values are adjusted; other candidate tests are not rerun.
+Engle-Granger configuration throughout: trend="c", autolag="aic", maxlag=None, method="aeg".
+ADF diagnostics: regression="c", autolag="AIC", maxlag=None.
+ADF H0: The tested series contains a unit root. Diagnostics do not prove integration order.
+All orientation/subperiod decisions below are nominal 5% robustness diagnostics.
+
+Multiple-testing adjustment: four original candidate hypotheses, alpha=0.05
+Bonferroni and Holm target family-wise error; BH targets false discovery rate.
+
+Pair: V/MA
+Raw p-value: 0.012626135739634736
+Nominal reject at 5%: True
+Bonferroni adjusted p-value: 0.05050454295853894
+Bonferroni adjusted reject at 5%: False
+Holm adjusted p-value: 0.05050454295853894
+Holm adjusted reject at 5%: False
+Benjamini-Hochberg FDR adjusted p-value: 0.05050454295853894
+Benjamini-Hochberg FDR adjusted reject at 5%: False
+
+Pair: XOM/CVX
+Raw p-value: 0.7577169693609
+Nominal reject at 5%: False
+Bonferroni adjusted p-value: 1.0
+Bonferroni adjusted reject at 5%: False
+Holm adjusted p-value: 1.0
+Holm adjusted reject at 5%: False
+Benjamini-Hochberg FDR adjusted p-value: 0.8323762944364801
+Benjamini-Hochberg FDR adjusted reject at 5%: False
+
+Pair: HD/LOW
+Raw p-value: 0.12559735688309787
+Nominal reject at 5%: False
+Bonferroni adjusted p-value: 0.5023894275323915
+Bonferroni adjusted reject at 5%: False
+Holm adjusted p-value: 0.3767920706492936
+Holm adjusted reject at 5%: False
+Benjamini-Hochberg FDR adjusted p-value: 0.25119471376619573
+Benjamini-Hochberg FDR adjusted reject at 5%: False
+
+Pair: UPS/FDX
+Raw p-value: 0.8323762944364801
+Nominal reject at 5%: False
+Bonferroni adjusted p-value: 1.0
+Bonferroni adjusted reject at 5%: False
+Holm adjusted p-value: 1.0
+Holm adjusted reject at 5%: False
+Benjamini-Hochberg FDR adjusted p-value: 0.8323762944364801
+Benjamini-Hochberg FDR adjusted reject at 5%: False
+
+Direction sensitivity (finite-sample robustness diagnostic)
+Engle-Granger is not perfectly symmetric in finite samples; no direction is selected by its p-value.
+
+Full sample: V on MA
+Convention: log(V_t) = alpha + beta * log(MA_t) + residual_t
+Date range: 2015-01-02 through 2025-12-31
+Aligned observations: 2766
+H0: The two log-price series are not cointegrated.
+Engle-Granger statistic: -3.823054805800019
+MacKinnon p-value: 0.012626135739634736
+Critical value 1%: -3.9004052895107733
+Critical value 5%: -3.3383406935374693
+Critical value 10%: -3.0459842436618936
+Nominal 5% interpretation: Reject the no-cointegration null hypothesis.
+
+Full sample: MA on V
+Convention: log(MA_t) = alpha + beta * log(V_t) + residual_t
+Date range: 2015-01-02 through 2025-12-31
+Aligned observations: 2766
+H0: The two log-price series are not cointegrated.
+Engle-Granger statistic: -3.8224392133823186
+MacKinnon p-value: 0.012650206257432727
+Critical value 1%: -3.9004052895107733
+Critical value 5%: -3.3383406935374693
+Critical value 10%: -3.0459842436618936
+Nominal 5% interpretation: Reject the no-cointegration null hypothesis.
+
+Exploratory time stability
+Fixed split rule: first floor(N/2) observations vs remaining observations; split index=1383.
+First differences are calculated within each half; no return crosses the split.
+
+First chronological half
+Convention: log(V_t) = alpha + beta * log(MA_t) + residual_t
+Date range: 2015-01-02 through 2020-06-30
+Aligned observations: 1383
+H0: The two log-price series are not cointegrated.
+Engle-Granger statistic: -3.0031483082475763
+MacKinnon p-value: 0.10945904165302711
+Critical value 1%: -3.9043822284865786
+Critical value 5%: -3.3405547735511987
+Critical value 10%: -3.0475203098133745
+Nominal 5% interpretation: Fail to reject the no-cointegration null hypothesis.
+
+Exploratory integration-order diagnostics: First chronological half
+
+ADF diagnostic: First chronological half: log_V level
+ADF statistic: -0.635173923832086
+p-value: 0.8628344695256724
+Lags used: 17
+Observations used: 1365
+Critical value 1%: -3.4351497363134746
+Critical value 5%: -2.863659724044779
+Critical value 10%: -2.567898540568101
+5% diagnostic interpretation: Fail to reject the unit-root null hypothesis.
+
+ADF diagnostic: First chronological half: Delta log_V
+ADF statistic: -8.709244102770004
+p-value: 3.628837789456071e-14
+Lags used: 16
+Observations used: 1365
+Critical value 1%: -3.4351497363134746
+Critical value 5%: -2.863659724044779
+Critical value 10%: -2.567898540568101
+5% diagnostic interpretation: Reject the unit-root null hypothesis.
+V: I(1)-compatible ADF pattern at nominal 5%: True (diagnostic only).
+
+ADF diagnostic: First chronological half: log_MA level
+ADF statistic: -0.3922997001587986
+p-value: 0.9113765346001883
+Lags used: 16
+Observations used: 1366
+Critical value 1%: -3.435146215961187
+Critical value 5%: -2.863658170584869
+Critical value 10%: -2.5678977133008494
+5% diagnostic interpretation: Fail to reject the unit-root null hypothesis.
+
+ADF diagnostic: First chronological half: Delta log_MA
+ADF statistic: -8.947059573984076
+p-value: 8.929474602691208e-15
+Lags used: 15
+Observations used: 1366
+Critical value 1%: -3.435146215961187
+Critical value 5%: -2.863658170584869
+Critical value 10%: -2.5678977133008494
+5% diagnostic interpretation: Reject the unit-root null hypothesis.
+MA: I(1)-compatible ADF pattern at nominal 5%: True (diagnostic only).
+
+Second chronological half
+Convention: log(V_t) = alpha + beta * log(MA_t) + residual_t
+Date range: 2020-07-01 through 2025-12-31
+Aligned observations: 1383
+H0: The two log-price series are not cointegrated.
+Engle-Granger statistic: -4.625061668174055
+MacKinnon p-value: 0.000757333779969127
+Critical value 1%: -3.9043822284865786
+Critical value 5%: -3.3405547735511987
+Critical value 10%: -3.0475203098133745
+Nominal 5% interpretation: Reject the no-cointegration null hypothesis.
+
+Exploratory integration-order diagnostics: Second chronological half
+
+ADF diagnostic: Second chronological half: log_V level
+ADF statistic: -0.7888551137004285
+p-value: 0.8223738929118831
+Lags used: 6
+Observations used: 1376
+Critical value 1%: -3.4351112943902695
+Critical value 5%: -2.8636427603069
+Critical value 10%: -2.5678895068491414
+5% diagnostic interpretation: Fail to reject the unit-root null hypothesis.
+
+ADF diagnostic: Second chronological half: Delta log_V
+ADF statistic: -17.167547522264737
+p-value: 6.777257535731305e-30
+Lags used: 5
+Observations used: 1376
+Critical value 1%: -3.4351112943902695
+Critical value 5%: -2.8636427603069
+Critical value 10%: -2.5678895068491414
+5% diagnostic interpretation: Reject the unit-root null hypothesis.
+V: I(1)-compatible ADF pattern at nominal 5%: True (diagnostic only).
+
+ADF diagnostic: Second chronological half: log_MA level
+ADF statistic: -1.043904353011869
+p-value: 0.7369164519442225
+Lags used: 8
+Observations used: 1374
+Critical value 1%: -3.4351182379623975
+Critical value 5%: -2.8636458243979974
+Critical value 10%: -2.5678911385705416
+5% diagnostic interpretation: Fail to reject the unit-root null hypothesis.
+
+ADF diagnostic: Second chronological half: Delta log_MA
+ADF statistic: -15.128447280492152
+p-value: 7.289609202070847e-28
+Lags used: 7
+Observations used: 1374
+Critical value 1%: -3.4351182379623975
+Critical value 5%: -2.8636458243979974
+Critical value 10%: -2.5678911385705416
+5% diagnostic interpretation: Reject the unit-root null hypothesis.
+MA: I(1)-compatible ADF pattern at nominal 5%: True (diagnostic only).
+
+Exploratory full-sample OLS only
+log(V_t) = alpha + beta * log(MA_t) + residual_t
+Alpha: 0.47237456366812747
+Beta: 0.8375798645837697
+Residual mean: 3.5970262680697046e-15
+Beta is a log-log elasticity, not automatically an executable share hedge ratio.
+Full-sample fitting uses future observations relative to historical dates.
+No rolling statistics, Z-scores or trading thresholds are calculated.
+
+Methodological caveats:
+- The adjustment family is exactly the four pre-specified screening hypotheses; KO/PEP history is retained outside this family.
+- These adjustments do not account for the wider research search, subsequent direction checks or subperiod diagnostics.
+- Bonferroni/Holm control family-wise error under arbitrary dependence when input p-values are valid.
+- Standard BH FDR control assumes independence or appropriate positive dependence; this assumption is not established here.
+- V/MA was chosen for review after screening; this is not independent confirmation or out-of-sample validation.
+- Shorter subperiods reduce test power. Different significance outcomes do not establish a structural break or parameter stability.
+- The chronological split is descriptive, not optimized and not an independent strategy-selection rule.
+- ADF patterns only support an I(1) working assumption; failure to reject does not establish the null as true.
+- Cointegration evidence does not establish economic significance, executable positions or profitability.
+- Adjusted-price histories for surviving firms do not eliminate survivorship/selection effects.
+Methods reference: https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html
+
+Warnings: none.
+
+Created outputs:
+- results/multiple_testing_adjustment.csv
+- results/v_ma_normalized_prices.png
+- results/v_ma_spread.png
+- results/v_ma_robustness_report.txt
+
+Evidence classification (no strategy-progression decision):
+V/MA nominal 5% significance: True (raw p-value 0.012626135739634736).
+V/MA survives Bonferroni at 5%: False (adjusted p-value 0.05050454295853894).
+V/MA survives Holm at 5%: False (adjusted p-value 0.05050454295853894).
+V/MA survives Benjamini-Hochberg FDR at 5%: False (adjusted p-value 0.05050454295853894).
+Both orientations give broadly consistent nominal rejection; this does not establish adjusted significance or select a preferred direction.
+Only second chronological half rejects at nominal 5%; evidence is uneven across periods and stability is not established.
+Subperiod power/sample effects prevent treating this comparison alone as proof of a structural break or concentration of a true relationship.
+Review the robustness evidence before deciding whether to proceed to spread standardization/Z-score construction; no such next step is implemented.

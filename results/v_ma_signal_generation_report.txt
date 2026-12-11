@@ -1,0 +1,59 @@
+Project Signal - Frozen V/MA Development Signal Generation
+Specification: VMA_SIGNAL_V1 (STRATEGY_SPEC_VMA.md)
+Specification SHA-256: bb880d89a1934f2f5eb01dcff29f5732bb19a49fae33bf8bec4e10683be4fbea
+Source SHA-256: fad8435aa808cb11d76b131c341aacfede0d3168a4034b2fafcdbbb44b173670
+Script SHA-256: d6024c8dd8adbf02152802f2aba3f062a84459097af3b7c4bafe22087095dda9
+Python: 3.13.14
+Packages: numpy==2.5.1, pandas==3.0.5, matplotlib==3.11.1
+Development sample: 2015-01-02 through 2025-12-31; observations=2766
+V/MA is the primary exploratory candidate, not a claim of confirmed/stable cointegration.
+Frozen parameters: prior 252 observations for OLS; 60 causal spreads including today; ddof=1.
+Entry |z| >= 2.0; exit |z| <= 0.5; maximum holding = 20 subsequent observations.
+Mean-reversion exit takes priority; no same-date re-entry, direct reversal, pyramiding or stop-loss.
+At entry: +$1 long notional and -$1 short notional; beta is not a share ratio.
+States are close-of-day decisions; later execution uses the next observation's close, not today's close.
+No fills, returns, P&L, Sharpe ratio, drawdown or transaction costs are calculated.
+
+First valid rolling beta date: 2016-01-04
+First valid Z-score date: 2016-03-30
+Valid rolling beta observations: 2514
+Valid Z-score observations: 2455
+Total entry signals: 52
+Total completed trades implied by state machine: 52
+LONG_V_SHORT_MA entries: 28
+SHORT_V_LONG_MA entries: 24
+Mean-reversion threshold exits: 26
+20-observation maximum-holding exits: 26
+Unclosed development state-machine entries: 0
+Final development position state: FLAT
+
+Research-integrity checks:
+PASS: all beta/alpha windows contain exactly 252 prior observations and end at t-1.
+PASS: independent centered-covariance OLS checks agree at four development checkpoints.
+PASS: 60-spread mean/std (ddof=1), including t, agree with independent calculations.
+PASS: exact historical-prefix invariance of features and position states at three cutoffs.
+PASS: inclusive entry/exit thresholds, both entry directions, no same-date reversal/re-entry, 20-observation timeout and exit priority.
+PASS: equal-dollar entry notionals, completed/open state accounting, and warm-up handling.
+PASS: no 2026 market observations loaded; only the frozen 2015-2025 CSV was parsed.
+PASS: one frozen specification was used; no parameter search, threshold optimization or profitability calculation.
+
+Limitations:
+- Counts describe signal-state events only; they are not performance evidence or executed trades.
+- Including today's spread in standardization requires after-close signal availability.
+- Rolling coefficients vary, so equal-dollar positions need not replicate the statistical spread.
+- Causality is relative to this adjusted-price snapshot; point-in-time vendor vintages and unbiased pair selection are not established.
+- Prior multiple-testing failures, overlapping-window dependence and beta instability remain in the research history.
+- Warm-up feature NaNs are intentional; unavailable Z-scores do not generate entries.
+- No forced end-of-sample exit; the future OOS decision state starts FLAT with development feature history retained.
+
+Warnings/errors:
+None during signal generation, verification or plotting.
+
+Files created:
+- STRATEGY_SPEC_VMA.md
+- build_v_ma_signals.py
+- data/v_ma_signals_development.csv
+- results/v_ma_development_zscore.png
+- results/v_ma_signal_generation_report.txt
+
+Next step (not performed): acquire previously unseen 2026 V/MA data and conduct an out-of-sample backtest without changing the frozen specification.

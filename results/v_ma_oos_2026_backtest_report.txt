@@ -1,0 +1,249 @@
+Project Signal - First Sequential V/MA 2026 OOS Fixed-Unit Evaluation
+FROZEN STRATEGY; PARTIAL-YEAR OOS PERFORMANCE; NO PARAMETER OPTIMIZATION.
+First OOS data access (UTC): 2026-09-06T14:48:09.371148+00:00
+Actual sample: 2026-01-02 through 2026-09-04; observations=170; return_intervals=169.
+Requested source end date: 2026-09-05; no future/unavailable rows fabricated.
+Data validation: ordered and unique aligned dates; finite, positive V/MA prices; no missing prices; price and signal hashes matched.
+Freeze: VMA_SIGNAL_V1 and original specification/generator/authoritative-engine bytes verified before first 2026 exposure.
+Prior research records and the freeze manifest establish that earlier pair selection and parameter setting used only 2015-2025 data.
+This audit relies on the recorded local research history; it cannot prove absence of unrecorded external human data exposure.
+Parameters unchanged: V/MA; natural logs; prior 252 OLS observations; 60 causal spreads including today; ddof=1; entry |z|>=2; exit |z|<=0.5; maximum holding 20.
+Execution uses the unchanged authoritative development simulate function, not the earlier approximation.
+Close-t decision executes at next available close t+1; entry first earns price-change P&L from t+1 to t+2.
+Exit holdings earn P&L through the next-close exit. Fixed units never rebalance within a trade.
+Each scenario starts independently FLAT at equity=1; no 2025 position or pending order is imported.
+Entry long/short notional = +/-0.5 * each scenario's pre-entry-cost equity; units remain fixed through exit.
+Costs = 0/0.0005/0.001 times sum(abs(actual unit changes) * current adjusted close), only when units trade.
+No forced terminal liquidation or hypothetical future exit costs. Pending last-date decisions have not executed.
+
+Metric conventions (returns/fractions in decimals; Sharpe unitless):
+Cumulative return = final equity - 1; includes open-trade mark-to-market and costs actually paid.
+Annualised return = final_equity**(252/(N-1))-1; volatility = sample_std(daily_return, ddof=1)*sqrt(252).
+Sharpe = mean(daily_return)/sample_std(daily_return)*sqrt(252), rf=0. Undefined metrics are N/A.
+All N-1 observed intervals include FLAT intervals. Annualised short-sample statistics are fragile, not forecasts.
+Maximum drawdown is the minimum equity/running_peak-1; initial running peak=1.
+Trade metrics and holding summaries use COMPLETED executions only, never open or pending orders.
+Invested fraction counts observations beginning with nonzero units / all N OOS rows; the N-1 denominator is also disclosed.
+Turnover/cost amounts are normalized initial-capital units, not target-weight turnover.
+
+[gross]
+cumulative_return: -0.0017559074482850212
+annualised_return: -0.0026171468988159807
+annualised_volatility: 0.04351119535656514
+annualised_sharpe_rf0: -0.03843567936125814
+maximum_drawdown: -0.045096380786637025
+completed_trades: 4
+open_trades: 0
+executed_entries: 4
+long_V_short_MA_entries: 2
+short_V_long_MA_entries: 2
+pending_unexecuted_entry: 0
+pending_unexecuted_exit: 0
+trade_win_rate: 0.75
+average_trade_return: -0.00018816820687597713
+median_trade_return: 0.009578994272342212
+best_trade_return: 0.018209534022307405
+worst_trade_return: -0.03812019539449574
+average_holding_observations: 9.75
+median_holding_observations: 8.0
+invested_observations: 39
+invested_fraction_all_oos_rows: 0.22941176470588234
+flat_fraction_all_oos_rows: 0.7705882352941177
+invested_fraction_observed_return_intervals: 0.23076923076923078
+total_dollar_turnover: 8.086109807839367
+total_transaction_cost: 0.0
+
+[net_5bps]
+cumulative_return: -0.005718864106303623
+annualised_return: -0.008515549837350478
+annualised_volatility: 0.04346437900900188
+annualised_sharpe_rf0: -0.17498733902868133
+maximum_drawdown: -0.04511885894909862
+completed_trades: 4
+open_trades: 0
+executed_entries: 4
+long_V_short_MA_entries: 2
+short_V_long_MA_entries: 2
+pending_unexecuted_entry: 0
+pending_unexecuted_exit: 0
+trade_win_rate: 0.75
+average_trade_return: -0.0011811659671845665
+median_trade_return: 0.008592215109807122
+best_trade_return: 0.017224577969681354
+worst_trade_return: -0.039133672058033864
+average_holding_observations: 9.75
+median_holding_observations: 8.0
+invested_observations: 39
+invested_fraction_all_oos_rows: 0.22941176470588234
+flat_fraction_all_oos_rows: 0.7705882352941177
+invested_fraction_observed_return_intervals: 0.23076923076923078
+total_dollar_turnover: 8.07408551249721
+total_transaction_cost: 0.004037042756248605
+
+[net_10bps]
+cumulative_return: -0.009670014471780841
+annualised_return: -0.014384897145816589
+annualised_volatility: 0.04348255408875552
+annualised_sharpe_rf0: -0.3114355634735119
+maximum_drawdown: -0.045141359531087555
+completed_trades: 4
+open_trades: 0
+executed_entries: 4
+long_V_short_MA_entries: 2
+short_V_long_MA_entries: 2
+pending_unexecuted_entry: 0
+pending_unexecuted_exit: 0
+trade_win_rate: 0.75
+average_trade_return: -0.0021741637274934333
+median_trade_return: 0.007605435947271699
+best_trade_return: 0.016239621917055302
+worst_trade_return: -0.040147148721572434
+average_holding_observations: 9.75
+median_holding_observations: 8.0
+invested_observations: 39
+invested_fraction_all_oos_rows: 0.22941176470588234
+flat_fraction_all_oos_rows: 0.7705882352941177
+invested_fraction_observed_return_intervals: 0.23076923076923078
+total_dollar_turnover: 8.062077016680103
+total_transaction_cost: 0.008062077016680103
+
+Terminal OPEN trades (excluded from completed-trade statistics):
+[gross_open]
+None.
+[net_5bps_open]
+None.
+[net_10bps_open]
+None.
+
+Development versus OOS comparison (unequal sample lengths; no improvement claim):
+scenario | metric | development_2015_2025 | oos_2026
+gross | cumulative_return | -0.03148408149450532 | -0.0017559074482850212
+gross | annualised_sharpe_rf0 | -0.06272455787768562 | -0.03843567936125814
+gross | maximum_drawdown | -0.09397020592490957 | -0.045096380786637025
+gross | trade_win_rate | 0.5961538461538461 | 0.75
+gross | average_trade_return | -0.0005324689010355236 | -0.00018816820687597713
+gross | completed_trades | 52.0 | 4
+gross | invested_fraction_all_sample_rows | 0.26174981923355023 | 0.22941176470588234
+net_5bps | cumulative_return | -0.08105145307117623 | -0.005718864106303623
+net_5bps | annualised_sharpe_rf0 | -0.1954155027067352 | -0.17498733902868133
+net_5bps | maximum_drawdown | -0.12198063106156298 | -0.04511885894909862
+net_5bps | trade_win_rate | 0.5961538461538461 | 0.75
+net_5bps | average_trade_return | -0.001541535865196062 | -0.0011811659671845665
+net_5bps | completed_trades | 52.0 | 4
+net_5bps | invested_fraction_all_sample_rows | 0.26174981923355023 | 0.22941176470588234
+net_10bps | cumulative_return | -0.128128396449685 | -0.009670014471780841
+net_10bps | annualised_sharpe_rf0 | -0.3276057991845382 | -0.3114355634735119
+net_10bps | maximum_drawdown | -0.14915219527161439 | -0.045141359531087555
+net_10bps | trade_win_rate | 0.5192307692307693 | 0.75
+net_10bps | average_trade_return | -0.002550602829356624 | -0.0021741637274934333
+net_10bps | completed_trades | 52.0 | 4
+net_10bps | invested_fraction_all_sample_rows | 0.26174981923355023 | 0.22941176470588234
+
+Integrity audit:
+PASS: unchanged specification, signal generator, authoritative engine and frozen parameters; freeze timestamp precedes first data access.
+PASS: saved OOS provenance and price/signal hashes; original FLAT state machine reproduced directly from saved causal OOS Z-scores.
+PASS: OLS audit window ends precede signal dates; upstream signal generation verifies warm-up and historical-prefix causality without future rows.
+PASS: execution state follows one-row signal lag; P&L uses previously established units and two-row decision-state lag.
+PASS: fixed entry units and +/-0.5 entry notionals; no costs or turnover on unchanged units.
+PASS: independent cash/holdings, endpoint-price P&L, returns, cost and turnover reconciliations, including terminal open trades.
+PASS: completed plus open trades reconcile with executed entries; pending final orders are never fabricated executions.
+PASS: scenario actions match; each scenario sizes using its own equity; development and other pre-existing artifacts remain unchanged.
+PASS: no threshold/window/sizing changes, optimization, extra pair or alternative strategy tested.
+
+Methodological caveats:
+- This is the first sequential OOS sample under the documented freeze; later OOS data may causally update rolling estimates but never strategy parameters.
+- Partial-year data and few trades support only preliminary description. Annualisation magnifies short-sample noise; no alpha or improvement is established.
+- Candidate selection, multiplicity-adjusted non-significance and rolling beta instability remain part of the research record.
+- Historical warm-up and OOS prices use saved adjusted-close snapshots; point-in-time adjustment vintages and cross-vintage corporate-action consistency are not established.
+- Adjusted-price units are synthetic research units; fills at the next close, fractional units and short availability are assumptions.
+- Borrow fees, financing, taxes, market impact and auction/fill feasibility are not modeled; cash earns zero.
+- Entry dollar neutrality drifts under fixed units and is not beta neutrality. No leverage/margin-call or discretionary liquidation rule is added.
+- No terminal forced close means final equity can contain unrealized P&L and a future exit cost has not yet been paid.
+- Sharpe sqrt(252) scaling has no serial-correlation correction or confidence interval. Different sample lengths limit development/OOS comparisons.
+
+Research classification: D. too few OOS trades / too little data for meaningful interpretation
+The reporting convention treats fewer than 10 completed trades or fewer than 126 observations as insufficient. This is a conservative descriptive judgment, not a trading threshold or model selection rule.
+The classification does not override the small-sample limitation or authorize changing the strategy.
+
+Reproducibility:
+Python: 3.13.14
+Packages: numpy==2.5.1, pandas==3.0.5, matplotlib==3.11.1
+Input SHA-256 .gitignore: 41ce733982fefe14ad3ba3db489690f78b29e7e4cc95c285b58aad47a4ddede5
+Input SHA-256 analyze_pair.py: c5cb0abe9ce7e3aa5c4a801f3bba9a10e89bf928fad5da472a6cf5ebc1277733
+Input SHA-256 analyze_v_ma_rolling_stability.py: d7fd99cb7f6e6cf76b602558a02c1b2fa4c8be0e61a3abee347f7eb703115959
+Input SHA-256 backtest_v_ma_development.py: cfcdc1508aba37b98aad9657274b226f3382ba7161b489e219fb681254b28a45
+Input SHA-256 backtest_v_ma_development_fixed_units.py: 18d5c81992b149dec5c5a0ac1a6e519ed24286c1c35d24f64ae321e243a5b5a6
+Input SHA-256 build_v_ma_signals.py: d6024c8dd8adbf02152802f2aba3f062a84459097af3b7c4bafe22087095dda9
+Input SHA-256 download_data_tiingo.py: 53eed72aa9d86b0b0f0594bbc5621de1b88b12fe68c167bda18d755cc9966de4
+Input SHA-256 download_data_yfinance.py: 8b5873a09cc564ce8507a4993a7b070bd80fbabc081be1c0926aef7998f376f6
+Input SHA-256 main.py: 3004cec4bc768b888c025590948fa9300665952265879e6b28b54c9b255b4c1a
+Input SHA-256 PROJECT_STATE.md: e047a701f48cdc46a48dcc38de97d6fb490152acd9a11f8d1a99e8779c7c7d16
+Input SHA-256 README.md: 1dbc9b58efd29c84ccd6b83e055900a8299289b15400748ab992a20b21747575
+Input SHA-256 requirements.txt: b9e7fb3951c4f6de55eec92e3f755d6d896357b6c6af550e6650d679693e9553
+Input SHA-256 STRATEGY_SPEC_VMA.md: bb880d89a1934f2f5eb01dcff29f5732bb19a49fae33bf8bec4e10683be4fbea
+Input SHA-256 test_candidate_pairs.py: d09ffa2f083a57f020e60e57d190d83161dd3cbe413ac9e6f2271a0699509067
+Input SHA-256 test_cointegration.py: a79db12f5b405d463433c8be71036e5c9c60cdf42987d60548b824d50ea2b369
+Input SHA-256 test_stationarity.py: ad0e7aa105ec0bc596aca00940c39424c80c47011104499fee8af64e2bced274
+Input SHA-256 test_v_ma_robustness.py: cb80bddb6e6c4d40c678733ca4a87bbe18deb266886034817afb58f870687944
+Input SHA-256 visualize_prices.py: bf83cef729d2b4d254b6c3bc20f8ddf1187813310a1691c19fcfc4bb3d0c9b8c
+Input SHA-256 data/hd_low_prices.csv: 74f47e5292779604a446e0bcb819a7048ab0d13e01ede301561988b226fc7cba
+Input SHA-256 data/hd_low_prices.metadata.json: 18e6f891935de772cbeec7ca630464340db145c656fb8bc530769ae1b054167c
+Input SHA-256 data/ko_pep_pair_analysis.csv: 9ddef7dcef5903382806d7cc5a11295d5daef8999d8b4173791fb3c39b5e64bc
+Input SHA-256 data/ko_pep_prices.csv: 49390fef377857ca85e7487704fd59a383287d588a815821fefa073102a72673
+Input SHA-256 data/ups_fdx_prices.csv: fa61f8f70cd4dbf02a0595eb510c8c9ccf3a211fc2ad4d97dae71be3bd212025
+Input SHA-256 data/ups_fdx_prices.metadata.json: 81f65174f03b56d9a731f61d994039bbef95ff95a1878b40a410b84575b96385
+Input SHA-256 data/v_ma_prices.csv: fad8435aa808cb11d76b131c341aacfede0d3168a4034b2fafcdbbb44b173670
+Input SHA-256 data/v_ma_prices.metadata.json: 8161515f10ffe1b0bc42408d65acf273c76416edfb96e4ef4a79bfe6d6ecfac2
+Input SHA-256 data/v_ma_signals_development.csv: d5316ae8b35223bd3d742a7170584c1f28a3759210706fb021f01142782bd294
+Input SHA-256 data/xom_cvx_prices.csv: 6c52b217e1756f29712ae98f748d0b67c6d25c257b8a52fe46c5528e41a501b3
+Input SHA-256 data/xom_cvx_prices.metadata.json: aa2f2ed48f022478d4aa1ad99cafeb6e4e8bd044406bb0f7ce0cc2308ae2974c
+Input SHA-256 results/candidate_pair_cointegration_report.txt: 4716e4e452334ac88d7471c5803941d22e682c6d9de65a76e15d8788f40b7f57
+Input SHA-256 results/candidate_pair_cointegration_summary.csv: 2135a47c563b98a2e7416c3e15101b5bfd2502fe1b1061488ed657f0b3e49b84
+Input SHA-256 results/ko_pep_cointegration_results.txt: 6cb578430e4a0c15704aa95310f562a02fc8fab8984e5f3f750256965cbc5826
+Input SHA-256 results/ko_pep_log_price_scatter.png: ff18f92554d7be1dfad8305c6b3e51f2571272b8ee851973e1e57b2922d5234f
+Input SHA-256 results/ko_pep_normalized_prices.png: edbbab5cf5bc3e8e33a8be6f32fd2c82cb38a4fb0324c7ee8ced3535771e6636
+Input SHA-256 results/ko_pep_spread.png: c0bfbf92effb8048c0dfc548f643c00bf249f83a49409a5f1e0675917cad5b87
+Input SHA-256 results/multiple_testing_adjustment.csv: a185e03f6df061e7999398e80ef48f012b294aa602d68cc5578aa32f47f706d4
+Input SHA-256 results/v_ma_development_backtest.csv: 4741342e1476aedc009f812302cc5d3a1f4b3ba9f2adf92de73e606792b866a0
+Input SHA-256 results/v_ma_development_backtest_report.txt: 346c0a166f8a365bfb81091083444b95e41a541edc75deb9f99e2e714b74c7e6
+Input SHA-256 results/v_ma_development_drawdown.png: cbf4fd899eb7b281526cc98f3dfc609580474b71a6ef027da928ea0c9e7feed1
+Input SHA-256 results/v_ma_development_equity_curve.png: 9c4176861d7e1c2c05684374098d16818bfd5bf1646c8d23b78004dae9ad69cd
+Input SHA-256 results/v_ma_development_fixed_units_backtest.csv: 62e3d5a361cf003968415ac1a9971c6241851c496289ecb6e07f36b8b51b9c67
+Input SHA-256 results/v_ma_development_fixed_units_drawdown.png: b2f85f3867e47c22df4fd04af76a3a15e0268814ddde13e14ab9a23cd106709f
+Input SHA-256 results/v_ma_development_fixed_units_equity_curve.png: 578b494a233d9781aab40c3da6fae2cb37f109b9f54afaac9171eaf771494df3
+Input SHA-256 results/v_ma_development_fixed_units_report.txt: 60ad1d83dbcd0b35a9d00529a37d0e7fd89c1a482027ee792bc4fe5905800756
+Input SHA-256 results/v_ma_development_fixed_units_trades.csv: 4a54dde45fd112ed1f172863b1db0ed5f86676bae160527d9a0d1b6e9fc50fe0
+Input SHA-256 results/v_ma_development_trades.csv: 56137a700ce0fd127617810f73cae7564341c4d5abdadb993da8468444416d50
+Input SHA-256 results/v_ma_development_zscore.png: 0e03511e8bd21f6fd5f9ce951dfdf2607935e35d15dad4f5e4df296c9e0ba233
+Input SHA-256 results/v_ma_normalized_prices.png: d6b010de6a7acb02425be0d3363fd60cacee3984cc2b905268d14994c1886f1b
+Input SHA-256 results/v_ma_robustness_report.txt: 9a43b5d1ed6be93d0a559b37243623586203f71048892a9754615f19eff26983
+Input SHA-256 results/v_ma_rolling_beta.png: 315fcb2b04497cdd63204d12e317a6d051735ee278c049395c6ecabde39df2c8
+Input SHA-256 results/v_ma_rolling_cointegration_pvalue.png: 0fbbc7739a96a4571966d744d95c18319a1b9ff3b7a76a4c59b10ff103f8a637
+Input SHA-256 results/v_ma_rolling_stability.csv: ba5de05eff842b43304045e227c9ce72865f5ba98b5364e199a244a7a967d0ea
+Input SHA-256 results/v_ma_rolling_stability_report.txt: 10944e61d9c8cdd1e0121c3a5696da1a8ad5dbc3d55e406c93ed80fe32f78fa9
+Input SHA-256 results/v_ma_signal_generation_report.txt: c3eef568a832f1c3d5177f0e73b6bdeddd6f866452ecab96dab5b37f2438fa4a
+Input SHA-256 results/v_ma_spread.png: 133ff0f561132250845a43018f52c39cbcbcc467f2bd0df88baa42e61533f8ac
+Input SHA-256 data/v_ma_signals_oos_2026.metadata.json: 5b3b2de5d3fcea55beb15ff00845079feebc11cec63101752acb6dbcc4367433
+Input SHA-256 results/v_ma_oos_2026_freeze_audit.json: 14839b68ca8767a386ef9cc9892279c03e0539400b048ea6b239ecdeb1cbeb3a
+Input SHA-256 data/v_ma_prices_oos_2026.metadata.json: a54469e3d17d14c688fa6e76a07562741018e06653cbe7ab25e966d5342cdd07
+Input SHA-256 data/v_ma_signals_oos_2026.csv: 299cd635651a61b0ae7b0e1badfa31c576ed4a78acf5860c6ef38011a03989cc
+Input SHA-256 data/v_ma_prices_oos_2026.csv: 91d32f83783d66c7905984d7b22ab5de5b81768d71c692d930082767f40bdd1f
+Input SHA-256 build_v_ma_signals_oos_2026.py: e4551515211f2b2adc2a69947191278e658d35c0c0deacaed8e38b229d518ef5
+Input SHA-256 backtest_v_ma_oos_2026_fixed_units.py: 11bde25228fc8c678db5ace8ab5e1e4106e39becfdac78d1968fa26eeb61c997
+Input SHA-256 data/v_oos_2026_tiingo_raw.json: fff43ef9f1204a6dc0f5d27994495f6337a3faa1447d94ea98d8b2a693e19ee2
+Input SHA-256 data/ma_oos_2026_tiingo_raw.json: 2e9d28b5e7a606eefc3be6fcefcc17e536b63a4406e92189175781745bd6f99c
+
+Warnings/errors:
+None during backtest input validation, execution, reconciliation or plotting.
+Source warnings: []
+
+Created files:
+- backtest_v_ma_oos_2026_fixed_units.py
+- results/v_ma_oos_2026_backtest.csv
+- results/v_ma_oos_2026_trades.csv
+- results/v_ma_oos_2026_backtest_report.txt
+- results/v_ma_oos_2026_equity_curve.png
+- results/v_ma_oos_2026_drawdown.png
+Trade CSV includes COMPLETED and OPEN rows; OPEN exit fields/completed trade_return are blank, with separate mark-to-market fields.
+
+Next approved research step: interpret this 2026 OOS result before deciding on any further robustness analysis or additional strategy research. No variant implemented.

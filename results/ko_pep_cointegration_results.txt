@@ -1,0 +1,85 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+Project Signal - KO/PEP Cointegration Results
+Source: existing Tiingo EOD adjusted-close CSV (data/ko_pep_prices.csv)
+Source SHA-256: 49390fef377857ca85e7487704fd59a383287d588a815821fefa073102a72673
+Python: 3.13.14
+Packages: numpy==2.5.1, pandas==3.0.5, scipy==1.18.0, statsmodels==0.14.6
+Date range: 2015-01-02 through 2025-12-31
+Number of observations: 2766
+Validation: dates parsed and ordered; KO/PEP present; no duplicate dates,
+missing values or infinite values; all prices positive.
+Transformation: natural logarithms; first differences use consecutive observations.
+Significance level: 5% (0.05)
+
+Individual-series ADF diagnostics (not formal cointegration tests)
+Configuration: regression="c", autolag="AIC", maxlag=None (library default)
+H0 for each ADF diagnostic: the tested series contains a unit root.
+
+ADF diagnostic: log_KO level
+ADF statistic: -0.7065815976486823
+p-value: 0.8450373821815336
+Lags used: 12
+Observations used: 2753
+Critical values:
+  1%: -3.4327275546055227
+  5%: -2.8625904334332013
+  10%: -2.567329179201397
+5% diagnostic interpretation: Fail to reject the unit-root null hypothesis at the 5% level.
+
+ADF diagnostic: first difference of log_KO (Delta log_KO)
+ADF statistic: -16.021476642358678
+p-value: 6.19754732494182e-29
+Lags used: 11
+Observations used: 2753
+Critical values:
+  1%: -3.4327275546055227
+  5%: -2.8625904334332013
+  10%: -2.567329179201397
+5% diagnostic interpretation: Reject the unit-root null hypothesis at the 5% level.
+
+ADF diagnostic: log_PEP level
+ADF statistic: -1.4635773190536343
+p-value: 0.5514460719780718
+Lags used: 10
+Observations used: 2755
+Critical values:
+  1%: -3.432725827000873
+  5%: -2.862589670460055
+  10%: -2.5673287729948187
+5% diagnostic interpretation: Fail to reject the unit-root null hypothesis at the 5% level.
+
+ADF diagnostic: first difference of log_PEP (Delta log_PEP)
+ADF statistic: -16.550923782467084
+p-value: 1.9454314224231917e-29
+Lags used: 9
+Observations used: 2755
+Critical values:
+  1%: -3.432725827000873
+  5%: -2.862589670460055
+  10%: -2.5673287729948187
+5% diagnostic interpretation: Reject the unit-root null hypothesis at the 5% level.
+
+Formal Engle-Granger cointegration test
+Convention: log(KO_t) = alpha + beta * log(PEP_t) + residual_t
+Configuration: coint(log_KO, log_PEP, trend="c", autolag="aic")
+Defaults: method='aeg', maxlag=None
+H0: log_KO and log_PEP are not cointegrated.
+Engle-Granger test statistic: -1.286592825608307
+MacKinnon p-value: 0.8337447283705479
+Critical values:
+  1%: -3.9004052895107733
+  5%: -3.3383406935374693
+  10%: -3.0459842436618936
+5% interpretation: Fail to reject the no-cointegration null hypothesis at the 5% level.
+
+Methodological caveats:
+- ADF diagnostics have limited power; they do not prove the integration order.
+- Engle-Granger inference assumes I(1) inputs and accounts for estimated residuals.
+- Failure to reject does not prove no cointegration exists.
+- Results depend on sample, deterministic terms, lag selection and structural stability.
+- This is full-sample inference; it is not out-of-sample validation.
+- Correlation does not imply cointegration; rejection would not prove profitability.
+- The log-log beta is an elasticity, not automatically an executable share hedge ratio.
+
+Warnings during statistical tests: none.
+Results file: results/ko_pep_cointegration_results.txt

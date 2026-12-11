@@ -1,0 +1,40 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+.venv/
+__pycache__/
+*.pyc
+.env
+data/*.csv
+PROJECT_STATE.md
+.agents/
+
+# Local Tiingo responses, cache provenance and pre-exposure audit state
+data/*_tiingo_raw.json
+data/*.metadata.json
+results/v_ma_oos_2026_freeze_audit.json
+
+# Temporary: detailed audit datasets await owner publication/data review
+results/v_ma_development_fixed_units_backtest.csv
+results/v_ma_development_fixed_units_trades.csv
+results/v_ma_oos_2026_backtest.csv
+results/v_ma_oos_2026_trades.csv
+results/v_ma_trade_diagnostics_development.csv
+results/v_ma_trade_diagnostics_oos_2026.csv
+results/v_ma_rolling_stability.csv
+results/v_ma_development_backtest.csv
+results/v_ma_development_trades.csv
+
+# Internal preparation and original closure artifacts; public copies are in docs/
+docs/PUBLIC_REPO_AUDIT.md
+results/PROJECT_SIGNAL_RESEARCH_TIMELINE.md
+results/VMA_BASELINE_CONCLUSION.md
+
+# Owner decision: retain these nine legacy/exploratory files locally only
+/main.py
+/download_data_yfinance.py
+/visualize_prices.py
+/results/v_ma_development_backtest_report.txt
+/results/v_ma_development_equity_curve.png
+/results/v_ma_development_drawdown.png
+/results/ko_pep_normalized_prices.png
+/results/ko_pep_log_price_scatter.png
+/results/ko_pep_spread.png

@@ -1,0 +1,280 @@
+Project Signal - Pre-specified Candidate Pair Cointegration Report
+Requested sample: 2015-01-01 through 2025-12-31 (inclusive)
+Fixed order and directions: V/MA, XOM/CVX, HD/LOW, UPS/FDX.
+Economic rationales were specified before testing; results are not ranked.
+Python: 3.13.14
+Packages: numpy==2.5.1, pandas==3.0.5, scipy==1.18.0, statsmodels==0.14.6, requests==2.34.2, python-dotenv==1.2.2
+ADF diagnostics: regression="c", autolag="AIC", maxlag=None (default).
+ADF H0: The tested series contains a unit root. These are diagnostics, not proof of integration order.
+Engle-Granger: coint(log_asset_1, log_asset_2, trend="c", autolag="aic").
+Engle-Granger defaults: method='aeg', maxlag=None.
+Significance level: nominal 5%, unadjusted for multiple testing.
+Tiingo source: https://www.tiingo.com/documentation/end-of-day
+Price field: adjClose. Only common dates are used; no filling or interpolation.
+
+Methodological caveats:
+- Four pre-specified comparisons still introduce multiple-testing risk; the wider research history also includes KO/PEP.
+- No multiplicity correction is applied to the requested nominal 5% decisions.
+- ADF diagnostics have limited power; Engle-Granger assumes I(1) inputs.
+- Failure to reject does not prove no cointegration; rejection does not prove profitability.
+- Full-sample results depend on direction, deterministic terms, lags, sample coverage and structural stability.
+- Current adjusted data and surviving companies do not form a point-in-time universe or out-of-sample validation.
+- KO/PEP remains the first formally tested, failed candidate; no Z-scores or backtests follow from this run.
+
+========================================================================
+Pair: V/MA
+Economic rationale (pre-specified): Dominant global payment networks with highly similar business models.
+Data mode: downloaded from Tiingo
+Price file: data/v_ma_prices.csv
+Source SHA-256: fad8435aa808cb11d76b131c341aacfede0d3168a4034b2fafcdbbb44b173670
+Retrieved at UTC: 2026-09-05T08:40:23.409120+00:00
+Aligned observations: 2766
+Date range: 2015-01-02 through 2025-12-31
+Validation passed: ordered daily dates; no duplicates, missing or infinite values; positive prices.
+Alignment details: {"MA": {"dates_excluded_by_inner_join": 0, "end_date": "2025-12-31", "observations_before_alignment": 2766, "start_date": "2015-01-02"}, "V": {"dates_excluded_by_inner_join": 0, "end_date": "2025-12-31", "observations_before_alignment": 2766, "start_date": "2015-01-02"}}
+
+ADF diagnostic: log_V level
+ADF statistic: -1.1652700587595455
+p-value: 0.6883544637679561
+Lags used: 16
+Observations used: 2749
+Critical value 1%: -3.432731017363268
+Critical value 5%: -2.862591962711835
+Critical value 10%: -2.567329993388912
+5% diagnostic interpretation: Fail to reject the unit-root null hypothesis.
+
+ADF diagnostic: Delta log_V
+ADF statistic: -14.339672858346528
+p-value: 1.0652976013458778e-26
+Lags used: 15
+Observations used: 2749
+Critical value 1%: -3.432731017363268
+Critical value 5%: -2.862591962711835
+Critical value 10%: -2.567329993388912
+5% diagnostic interpretation: Reject the unit-root null hypothesis.
+
+ADF diagnostic: log_MA level
+ADF statistic: -1.200710258848149
+p-value: 0.6732901019022949
+Lags used: 16
+Observations used: 2749
+Critical value 1%: -3.432731017363268
+Critical value 5%: -2.862591962711835
+Critical value 10%: -2.567329993388912
+5% diagnostic interpretation: Fail to reject the unit-root null hypothesis.
+
+ADF diagnostic: Delta log_MA
+ADF statistic: -14.059959651281744
+p-value: 3.0690250492963273e-26
+Lags used: 15
+Observations used: 2749
+Critical value 1%: -3.432731017363268
+Critical value 5%: -2.862591962711835
+Critical value 10%: -2.567329993388912
+5% diagnostic interpretation: Reject the unit-root null hypothesis.
+
+Formal Engle-Granger test
+Convention: log(V_t) = alpha + beta * log(MA_t) + residual_t
+H0: The two log-price series are not cointegrated.
+Engle-Granger statistic: -3.823054805800019
+MacKinnon p-value: 0.012626135739634736
+Critical value 1%: -3.9004052895107733
+Critical value 5%: -3.3383406935374693
+Critical value 10%: -3.0459842436618936
+5% interpretation: Reject the no-cointegration null hypothesis.
+
+Warnings/notes: none.
+
+========================================================================
+Pair: XOM/CVX
+Economic rationale (pre-specified): Large US integrated oil majors exposed to similar commodity and macro drivers.
+Data mode: downloaded from Tiingo
+Price file: data/xom_cvx_prices.csv
+Source SHA-256: 6c52b217e1756f29712ae98f748d0b67c6d25c257b8a52fe46c5528e41a501b3
+Retrieved at UTC: 2026-09-05T08:40:26.943144+00:00
+Aligned observations: 2766
+Date range: 2015-01-02 through 2025-12-31
+Validation passed: ordered daily dates; no duplicates, missing or infinite values; positive prices.
+Alignment details: {"CVX": {"dates_excluded_by_inner_join": 0, "end_date": "2025-12-31", "observations_before_alignment": 2766, "start_date": "2015-01-02"}, "XOM": {"dates_excluded_by_inner_join": 0, "end_date": "2025-12-31", "observations_before_alignment": 2766, "start_date": "2015-01-02"}}
+
+ADF diagnostic: log_XOM level
+ADF statistic: -0.6081290839029153
+p-value: 0.8691345868232929
+Lags used: 8
+Observations used: 2757
+Critical value 1%: -3.4327241019050643
+Critical value 5%: -2.862588908594463
+Critical value 10%: -2.5673283673779763
+5% diagnostic interpretation: Fail to reject the unit-root null hypothesis.
+
+ADF diagnostic: Delta log_XOM
+ADF statistic: -19.043307131946918
+p-value: 0.0
+Lags used: 7
+Observations used: 2757
+Critical value 1%: -3.4327241019050643
+Critical value 5%: -2.862588908594463
+Critical value 10%: -2.5673283673779763
+5% diagnostic interpretation: Reject the unit-root null hypothesis.
+p-value 0.0 is a numerical result, not an exact zero probability.
+
+ADF diagnostic: log_CVX level
+ADF statistic: -1.2699881677732385
+p-value: 0.6427885074420059
+Lags used: 8
+Observations used: 2757
+Critical value 1%: -3.4327241019050643
+Critical value 5%: -2.862588908594463
+Critical value 10%: -2.5673283673779763
+5% diagnostic interpretation: Fail to reject the unit-root null hypothesis.
+
+ADF diagnostic: Delta log_CVX
+ADF statistic: -18.565325949578828
+p-value: 2.0853017853356705e-30
+Lags used: 7
+Observations used: 2757
+Critical value 1%: -3.4327241019050643
+Critical value 5%: -2.862588908594463
+Critical value 10%: -2.5673283673779763
+5% diagnostic interpretation: Reject the unit-root null hypothesis.
+
+Formal Engle-Granger test
+Convention: log(XOM_t) = alpha + beta * log(CVX_t) + residual_t
+H0: The two log-price series are not cointegrated.
+Engle-Granger statistic: -1.5090202195818534
+MacKinnon p-value: 0.7577169693609
+Critical value 1%: -3.9004052895107733
+Critical value 5%: -3.3383406935374693
+Critical value 10%: -3.0459842436618936
+5% interpretation: Fail to reject the no-cointegration null hypothesis.
+
+Warnings/notes: none.
+
+========================================================================
+Pair: HD/LOW
+Economic rationale (pre-specified): Dominant US home-improvement retailers with closely related demand drivers.
+Data mode: downloaded from Tiingo
+Price file: data/hd_low_prices.csv
+Source SHA-256: 74f47e5292779604a446e0bcb819a7048ab0d13e01ede301561988b226fc7cba
+Retrieved at UTC: 2026-09-05T08:40:30.370136+00:00
+Aligned observations: 2766
+Date range: 2015-01-02 through 2025-12-31
+Validation passed: ordered daily dates; no duplicates, missing or infinite values; positive prices.
+Alignment details: {"HD": {"dates_excluded_by_inner_join": 0, "end_date": "2025-12-31", "observations_before_alignment": 2766, "start_date": "2015-01-02"}, "LOW": {"dates_excluded_by_inner_join": 0, "end_date": "2025-12-31", "observations_before_alignment": 2766, "start_date": "2015-01-02"}}
+
+ADF diagnostic: log_HD level
+ADF statistic: -1.6311569848442697
+p-value: 0.46688515921149276
+Lags used: 9
+Observations used: 2756
+Critical value 1%: -3.4327249641397053
+Critical value 5%: -2.862589289388965
+Critical value 10%: -2.567328570112761
+5% diagnostic interpretation: Fail to reject the unit-root null hypothesis.
+
+ADF diagnostic: Delta log_HD
+ADF statistic: -18.166103910673076
+p-value: 2.454004086935418e-30
+Lags used: 8
+Observations used: 2756
+Critical value 1%: -3.4327249641397053
+Critical value 5%: -2.862589289388965
+Critical value 10%: -2.567328570112761
+5% diagnostic interpretation: Reject the unit-root null hypothesis.
+
+ADF diagnostic: log_LOW level
+ADF statistic: -1.040347930456603
+p-value: 0.7382654547098694
+Lags used: 9
+Observations used: 2756
+Critical value 1%: -3.4327249641397053
+Critical value 5%: -2.862589289388965
+Critical value 10%: -2.567328570112761
+5% diagnostic interpretation: Fail to reject the unit-root null hypothesis.
+
+ADF diagnostic: Delta log_LOW
+ADF statistic: -19.868175269234353
+p-value: 0.0
+Lags used: 7
+Observations used: 2757
+Critical value 1%: -3.4327241019050643
+Critical value 5%: -2.862588908594463
+Critical value 10%: -2.5673283673779763
+5% diagnostic interpretation: Reject the unit-root null hypothesis.
+p-value 0.0 is a numerical result, not an exact zero probability.
+
+Formal Engle-Granger test
+Convention: log(HD_t) = alpha + beta * log(LOW_t) + residual_t
+H0: The two log-price series are not cointegrated.
+Engle-Granger statistic: -2.938346881767311
+MacKinnon p-value: 0.12559735688309787
+Critical value 1%: -3.9004052895107733
+Critical value 5%: -3.3383406935374693
+Critical value 10%: -3.0459842436618936
+5% interpretation: Fail to reject the no-cointegration null hypothesis.
+
+Warnings/notes: none.
+
+========================================================================
+Pair: UPS/FDX
+Economic rationale (pre-specified): Major US parcel-delivery and logistics competitors.
+Data mode: downloaded from Tiingo
+Price file: data/ups_fdx_prices.csv
+Source SHA-256: fa61f8f70cd4dbf02a0595eb510c8c9ccf3a211fc2ad4d97dae71be3bd212025
+Retrieved at UTC: 2026-09-05T08:40:33.958760+00:00
+Aligned observations: 2766
+Date range: 2015-01-02 through 2025-12-31
+Validation passed: ordered daily dates; no duplicates, missing or infinite values; positive prices.
+Alignment details: {"FDX": {"dates_excluded_by_inner_join": 0, "end_date": "2025-12-31", "observations_before_alignment": 2766, "start_date": "2015-01-02"}, "UPS": {"dates_excluded_by_inner_join": 0, "end_date": "2025-12-31", "observations_before_alignment": 2766, "start_date": "2015-01-02"}}
+
+ADF diagnostic: log_UPS level
+ADF statistic: -1.6725642836523293
+p-value: 0.4453007175202226
+Lags used: 16
+Observations used: 2749
+Critical value 1%: -3.432731017363268
+Critical value 5%: -2.862591962711835
+Critical value 10%: -2.567329993388912
+5% diagnostic interpretation: Fail to reject the unit-root null hypothesis.
+
+ADF diagnostic: Delta log_UPS
+ADF statistic: -13.313359018659726
+p-value: 6.677856850500957e-25
+Lags used: 15
+Observations used: 2749
+Critical value 1%: -3.432731017363268
+Critical value 5%: -2.862591962711835
+Critical value 10%: -2.567329993388912
+5% diagnostic interpretation: Reject the unit-root null hypothesis.
+
+ADF diagnostic: log_FDX level
+ADF statistic: -1.837725779702165
+p-value: 0.36189918484148875
+Lags used: 15
+Observations used: 2750
+Critical value 1%: -3.432730150728559
+Critical value 5%: -2.8625915799748762
+Critical value 10%: -2.567329789619835
+5% diagnostic interpretation: Fail to reject the unit-root null hypothesis.
+
+ADF diagnostic: Delta log_FDX
+ADF statistic: -13.489775434998721
+p-value: 3.1226473680219335e-25
+Lags used: 14
+Observations used: 2750
+Critical value 1%: -3.432730150728559
+Critical value 5%: -2.8625915799748762
+Critical value 10%: -2.567329789619835
+5% diagnostic interpretation: Reject the unit-root null hypothesis.
+
+Formal Engle-Granger test
+Convention: log(UPS_t) = alpha + beta * log(FDX_t) + residual_t
+H0: The two log-price series are not cointegrated.
+Engle-Granger statistic: -1.2911966365904708
+MacKinnon p-value: 0.8323762944364801
+Critical value 1%: -3.9004052895107733
+Critical value 5%: -3.3383406935374693
+Critical value 10%: -3.0459842436618936
+5% interpretation: Fail to reject the no-cointegration null hypothesis.
+
+Warnings/notes: none.

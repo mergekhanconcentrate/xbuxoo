@@ -1,0 +1,206 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+Project Signal - Authoritative V/MA Fixed-Unit Development Backtest
+THIS IS DEVELOPMENT-SAMPLE PERFORMANCE; NOT OUT-OF-SAMPLE EVIDENCE.
+V/MA was selected and studied using 2015-2025 data. No outcome proves alpha or future profitability.
+Authority is determined by conformity with the frozen specification, not by which implementation performs better.
+
+Frozen-specification audit:
+STRATEGY_SPEC_VMA.md / VMA_SIGNAL_V1 explicitly specifies next-close execution and fixed units until exit.
+No specification clarification/edit was necessary; its original bytes and parameters remain unchanged.
+Signal at close t -> execute at close t+1 -> keep units fixed until the next-close execution of the exit signal.
+Entry at close t+1 earns no price-change P&L on t+1; first P&L is from t+1 to t+2. Entry cost is paid at t+1.
+Exit signal at t keeps units through the t+1 close, including that interval's P&L, then liquidates and pays exit cost.
+Execution implementation details recorded for this correction before any 2026 market-data inspection, not selected using performance:
+- Each cost scenario has its own equity path, initially 1.0, and sizes each new trade from its own pre-entry equity.
+- Mark existing holdings to today's adjusted close first. At entry, each leg's notional magnitude is 0.5 * equity BEFORE entry costs.
+- units = signed entry notional / execution-date adjusted close; fractional adjusted-price research units remain fixed.
+- Charge actual traded notional = sum(abs(change in units) * execution close) times exactly 0, 0.0005 or 0.001.
+- Units are not reduced after charging entry cost. Consequently gross exposure relative to post-cost equity can initially exceed one slightly.
+- Exit notional uses the unchanged units and actual exit adjusted closes; it need not equal entry notional.
+- Daily P&L = prior-close units dot today's adjusted-price changes; equity = prior equity + P&L - execution costs.
+- Cash is tracked independently: cash -= traded units dot execution prices + costs; equity = cash + units dot prices.
+- Daily return = (P&L-cost)/prior-close equity. Trade return = exit equity after costs / entry equity before costs - 1.
+- No daily rebalancing, forced sample-end liquidation, extra costs, signal regeneration or performance-driven choices.
+
+Sample: 2015-01-02 through 2025-12-31; observations=2766; return_intervals=2765.
+Parameters unchanged: V/MA; prior 252 OLS observations; 60-spread Z-score ddof=1; entry |z|>=2; exit |z|<=0.5; max holding 20.
+Metrics use all N-1 price intervals, including FLAT/warm-up; 252 observations/year; rf=0; sample volatility ddof=1.
+Cumulative return = ending equity - 1; annualised return = ending equity**(252/(N-1))-1.
+Annualised volatility = std(daily_return)*sqrt(252); Sharpe = mean(daily_return)/std(daily_return)*sqrt(252).
+Drawdown = equity/running_peak-1 with initial peak=1; maximum drawdown is the negative minimum.
+Holding length = exit execution index - entry execution index. Invested fraction counts intervals entered with nonzero units / all development rows.
+The alternate denominator N-1 observed return intervals is also reported explicitly; it does not change any position or performance calculation.
+Dollar turnover and costs use normalized portfolio capital units (initial=1), not target-weight changes or real dollar claims.
+Trade win means strictly positive return. Trade return includes both actual entry and exit cost deductions.
+
+Corrected metrics (returns/fractions in decimal units; Sharpe unitless):
+[gross]
+cumulative_return: -0.03148408149450532
+annualised_return: -0.0029113309487277528
+annualised_volatility: 0.03608697824510747
+annualised_sharpe_rf0: -0.06272455787768562
+maximum_drawdown: -0.09397020592490957
+completed_trades: 52
+open_trades: 0
+long_V_short_MA_trades: 28
+short_V_long_MA_trades: 24
+trade_win_rate: 0.5961538461538461
+average_trade_return: -0.0005324689010355236
+median_trade_return: 0.0034854386727052322
+best_trade_return: 0.024035765662432595
+worst_trade_return: -0.03138531794351751
+average_holding_observations: 13.923076923076923
+median_holding_observations: 19.0
+invested_observations: 724
+invested_fraction_all_development_rows: 0.26174981923355023
+invested_fraction_observed_return_intervals: 0.26184448462929477
+total_dollar_turnover: 101.88558875388634
+total_transaction_cost: 0.0
+
+[net_5bps]
+cumulative_return: -0.08105145307117623
+annualised_return: -0.007673961285322828
+annualised_volatility: 0.03608450308849566
+annualised_sharpe_rf0: -0.1954155027067352
+maximum_drawdown: -0.12198063106156298
+completed_trades: 52
+open_trades: 0
+long_V_short_MA_trades: 28
+short_V_long_MA_trades: 24
+trade_win_rate: 0.5961538461538461
+average_trade_return: -0.001541535865196062
+median_trade_return: 0.002433239519494701
+best_trade_return: 0.022993197523551334
+worst_trade_return: -0.03242592911152242
+average_holding_observations: 13.923076923076923
+median_holding_observations: 19.0
+invested_observations: 724
+invested_fraction_all_development_rows: 0.26174981923355023
+invested_fraction_observed_return_intervals: 0.26184448462929477
+total_dollar_turnover: 99.28326607381709
+total_transaction_cost: 0.04964163303690854
+
+[net_10bps]
+cumulative_return: -0.128128396449685
+annualised_return: -0.012418629077847076
+annualised_volatility: 0.03614657431045625
+annualised_sharpe_rf0: -0.3276057991845382
+maximum_drawdown: -0.14915219527161439
+completed_trades: 52
+open_trades: 0
+long_V_short_MA_trades: 28
+short_V_long_MA_trades: 24
+trade_win_rate: 0.5192307692307693
+average_trade_return: -0.002550602829356624
+median_trade_return: 0.0013810403662841697
+best_trade_return: 0.021950629384670517
+worst_trade_return: -0.033466540279527335
+average_holding_observations: 13.923076923076923
+median_holding_observations: 19.0
+invested_observations: 724
+invested_fraction_all_development_rows: 0.26174981923355023
+invested_fraction_observed_return_intervals: 0.26184448462929477
+total_dollar_turnover: 96.76732034644357
+total_transaction_cost: 0.09676732034644357
+
+Old approximation versus authoritative correction (difference = corrected minus old):
+Cost impact = gross cumulative return minus scenario net cumulative return; it includes compounding and cost-induced future sizing effects.
+Multiply return/cost-impact differences by 100 to express percentage points; Sharpe differences are not percentage points.
+[comparison_gross]
+old_cumulative_return: 0.0034540260479598572
+corrected_cumulative_return: -0.03148408149450532
+cumulative_return_difference: -0.03493810754246518
+old_sharpe: 0.026603119895597917
+corrected_sharpe: -0.06272455787768562
+sharpe_difference: -0.08932767777328354
+old_cost_impact_gross_minus_net_cumulative: 0.0
+corrected_cost_impact_gross_minus_net_cumulative: 0.0
+cost_impact_difference: 0.0
+old_completed_trades: 52
+corrected_completed_trades: 52
+completed_trade_count_difference: 0
+
+[comparison_net_5bps]
+old_cumulative_return: -0.04736883953441029
+corrected_cumulative_return: -0.08105145307117623
+cumulative_return_difference: -0.03368261353676594
+old_sharpe: -0.10739421166846304
+corrected_sharpe: -0.1954155027067352
+sharpe_difference: -0.08802129103827215
+old_cost_impact_gross_minus_net_cumulative: 0.05082286558237015
+corrected_cost_impact_gross_minus_net_cumulative: 0.049567371576670904
+cost_impact_difference: -0.0012554940056992425
+old_completed_trades: 52
+corrected_completed_trades: 52
+completed_trade_count_difference: 0
+
+[comparison_net_10bps]
+old_cumulative_return: -0.09564113589394352
+corrected_cumulative_return: -0.128128396449685
+cumulative_return_difference: -0.03248726055574147
+old_sharpe: -0.24144557039654566
+corrected_sharpe: -0.3276057991845382
+sharpe_difference: -0.08616022878799254
+old_cost_impact_gross_minus_net_cumulative: 0.09909516194190338
+corrected_cost_impact_gross_minus_net_cumulative: 0.09664431495517967
+cost_impact_difference: -0.0024508469867237093
+old_completed_trades: 52
+corrected_completed_trades: 52
+completed_trade_count_difference: 0
+
+Mechanical explanation: the corrected model earns P&L one interval later at entry and retains the final interval through the next-close exit.
+Fixed units cause exposures/weights to drift; there is no daily return compounding by reset +/-0.5 weights inside a trade.
+Cost scenarios resize the NEXT trade from their own remaining equity, and costs use actual entry/exit notional.
+The old target-weight turnover total (104) is not directly comparable to corrected dollar turnover. Compare cumulative cost drag in common return units instead.
+No performance-based choice was made; no separate timing-only/sizing-only or alternative-parameter variants were tested.
+
+Integrity checks:
+PASS: existing signal/price validation reused in read-only mode; frozen specification, generator and signal hashes match; no signals regenerated.
+PASS: every execution action uses the previous observation's signal; P&L uses units established before the current price interval.
+PASS: every trade retains identical units between entry and exit; no non-execution turnover or transaction costs.
+PASS: independent cash/holdings equity, endpoint-price P&L, daily returns, trade returns and costs reconcile.
+PASS: holding lengths, trade IDs, entry/exit counts and invested intervals reconcile with frozen signals.
+PASS: original approximation is read from saved outputs only; old scripts/outputs and all other pre-existing inputs remain unchanged.
+PASS: no 2026 market data accessed; no network/token use; no changed parameters, optimization or additional pair.
+
+Research limitations:
+- Development selection/data snooping, failed multiplicity adjustments and changing beta remain; this is not OOS validation.
+- Adjusted-close prices define synthetic adjusted-price units, not literal raw exchange shares. Point-in-time adjustment vintages are not established.
+- Next-close fills are research assumptions; auction access, fill feasibility and intraday execution are not simulated.
+- Fixed 0/5/10 bps are cost sensitivity assumptions, not broker cost estimates. No borrow fees/availability, financing, taxes or market impact.
+- Cash earns zero; no leverage/margin-call model or forced terminal exit. Non-positive equity would stop this script rather than invent a rule.
+- Fixed-unit gross/net exposure drifts; entry dollar neutrality does not ensure neutrality later or beta neutrality.
+- Sharpe uses sqrt(252) scaling without serial-correlation adjustment or confidence intervals. No result proves alpha.
+
+Reproducibility:
+Python: 3.13.14
+Packages: numpy==2.5.1, pandas==3.0.5, matplotlib==3.11.1
+New script SHA-256: 18d5c81992b149dec5c5a0ac1a6e519ed24286c1c35d24f64ae321e243a5b5a6
+Input SHA-256 STRATEGY_SPEC_VMA.md: bb880d89a1934f2f5eb01dcff29f5732bb19a49fae33bf8bec4e10683be4fbea
+Input SHA-256 data/v_ma_signals_development.csv: d5316ae8b35223bd3d742a7170584c1f28a3759210706fb021f01142782bd294
+Input SHA-256 build_v_ma_signals.py: d6024c8dd8adbf02152802f2aba3f062a84459097af3b7c4bafe22087095dda9
+Input SHA-256 data/v_ma_prices.csv: fad8435aa808cb11d76b131c341aacfede0d3168a4034b2fafcdbbb44b173670
+Input SHA-256 data/v_ma_prices.metadata.json: 8161515f10ffe1b0bc42408d65acf273c76416edfb96e4ef4a79bfe6d6ecfac2
+Input SHA-256 results/v_ma_signal_generation_report.txt: c3eef568a832f1c3d5177f0e73b6bdeddd6f866452ecab96dab5b37f2438fa4a
+Input SHA-256 backtest_v_ma_development.py: cfcdc1508aba37b98aad9657274b226f3382ba7161b489e219fb681254b28a45
+Input SHA-256 results/v_ma_development_backtest_report.txt: 346c0a166f8a365bfb81091083444b95e41a541edc75deb9f99e2e714b74c7e6
+Input SHA-256 results/v_ma_development_backtest.csv: 4741342e1476aedc009f812302cc5d3a1f4b3ba9f2adf92de73e606792b866a0
+Input SHA-256 results/v_ma_development_trades.csv: 56137a700ce0fd127617810f73cae7564341c4d5abdadb993da8468444416d50
+Input SHA-256 results/v_ma_development_equity_curve.png: 9c4176861d7e1c2c05684374098d16818bfd5bf1646c8d23b78004dae9ad69cd
+Input SHA-256 results/v_ma_development_drawdown.png: cbf4fd899eb7b281526cc98f3dfc609580474b71a6ef027da928ea0c9e7feed1
+
+Warnings/errors:
+None during input validation, simulation, accounting checks or plotting.
+Specification audit: timing/fixed-units intent was explicit; no ambiguity required editing STRATEGY_SPEC_VMA.md.
+Terminal state: gross open_trades=0, net_5bps open_trades=0, net_10bps open_trades=0
+
+Created files:
+- backtest_v_ma_development_fixed_units.py
+- results/v_ma_development_fixed_units_backtest.csv
+- results/v_ma_development_fixed_units_trades.csv
+- results/v_ma_development_fixed_units_report.txt
+- results/v_ma_development_fixed_units_equity_curve.png
+- results/v_ma_development_fixed_units_drawdown.png
+Daily CSV has one row per date and scenario-prefixed accounting columns; trade CSV has one row per trade per scenario.
+
+Next approved research step (not performed): acquire previously unseen 2026 V/MA data and run the frozen strategy as a true out-of-sample evaluation, without changing any specification based on either development backtest.

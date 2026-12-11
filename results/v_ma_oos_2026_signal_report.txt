@@ -1,0 +1,15 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+Project Signal - Frozen V/MA Sequential OOS Signal Generation
+Freeze confirmed UTC: 2026-09-06T14:48:09.347972+00:00
+First 2026 data request/access UTC: 2026-09-06T14:48:09.371148+00:00
+Actual OOS dates: 2026-01-02 through 2026-09-04; aligned observations=170
+Requested completed-date cutoff: 2026-09-05
+Data validation PASS: ordered unique aligned dates; no missing/infinite/non-positive prices; no interpolation.
+PASS: unchanged frozen signal parameters, next-close/fixed-unit/cost conventions confirmed before data exposure.
+PASS: exact original build_features and apply_state_machine functions reused; no strategy refactor.
+PASS: development features unchanged and historical-prefix invariance verified; all OLS windows end at t-1.
+PASS: OOS state starts FLAT with reset age/IDs; pre-2026 data only warm up causal features.
+Entry signals: 4; exit signals: 4
+Warnings: None.
+Limits: current adjusted-price snapshots are not point-in-time vendor vintages; no parameter tuning or additional pair.
+Saved raw Tiingo records, aligned prices/provenance, OOS signals/provenance, and pre-access freeze audit.

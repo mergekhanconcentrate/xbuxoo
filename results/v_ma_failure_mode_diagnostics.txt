@@ -1,0 +1,554 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+Project Signal - Frozen V/MA Failure-Mode Diagnostics
+DESCRIPTIVE POST-EVALUATION ANALYSIS; DEVELOPMENT AND OOS ARE SEPARATE.
+No new data, simulation, signal calculation, parameter search, alternative strategy, sizing rule or pair.
+The authoritative saved fixed-unit ledgers and daily accounting are the sole performance sources.
+
+Definitions and denominators:
+- Dates refer separately to signal closes and next-close executions. Z-scores are read on signal dates, not regenerated.
+- Gross path at adjusted close s: [q_V*(V_s-V_entry)+q_MA*(MA_s-MA_entry)] / pre-entry-cost equity.
+- The path includes the entry close (zero) through the exit execution close immediately before liquidation, inclusive.
+- MFE is the maximum of that path (>=0); MAE is the signed minimum (<=0). First extrema dates break ties.
+- MFE/MAE are GROSS fixed-unit adjusted-close excursions, not intraday extremes. No unobserved prices are invented.
+- Returns, MFE/MAE and shares are decimal fractions unless explicitly named pct. Return dispersion uses ddof=1.
+- P&L and actual costs are normalized initial-capital units. Contribution sums original scenario dollar P&L, retaining each scenario's equity sizing.
+- Win/loss groups use strictly positive/negative completed-trade returns; exact zero returns are reported separately.
+  Membership can change with costs, so conditional average winners/losers and payoff ratios need not change monotonically across costs.
+- Exit/direction tables show gross and both net win rates, averages, medians and additive P&L contributions; excursions remain gross.
+- Best/worst concentration ranks actual GROSS DOLLAR contributions, not percentage returns; no trading selection follows this ranking.
+- Requested best-five share = sum of largest min(5,N) gross P&Ls / SIGNED net sum of all gross P&Ls.
+  A negative/near-zero denominator makes this share economically misleading. OOS has four trades, so its literal share is mechanically 1.
+  A separate top-five-winners / total-positive-gross-P&L share is supplied; these denominators must not be conflated.
+- Worst-five loss share divides absolute losses of up to five losing trades by absolute losses of all losing trades.
+- Trades to 50% losses uses ascending gross dollar P&L among losers; no trades are deleted or resimulated.
+- Actual costs are cash charges at entries/exits. Gross-to-net equity drag also includes changed later equity sizing.
+  Equity drag = actual costs + (gross-scenario before-cost P&L - cost-scenario before-cost P&L).
+- Both costs / abs(gross total P&L) and equity drag / abs(gross total P&L) are disclosed as percentages.
+  These are unstable when gross P&L is near zero and do not represent consumption of positive profits when gross P&L is negative.
+
+- Diagnostic totals sum saved ledger P&L. Differences from saved final-equity subtraction at roughly 1e-15 are floating-point summation, not revised performance.
+
+[development: descriptive answers]
+1. Win/loss asymmetry: 31 winners versus 21 losers; average winner 0.008412330122965488, average loser -0.013736696031703683, payoff ratio 0.6123983600969407. Positive gross dollar P&L totals 0.25041876972919264, below gross loss magnitude 0.28190285122369696. Higher win frequency is offset by loss size. Trade returns use each trade's entry equity; dollar contributions, not an unweighted return sum, reconcile portfolio P&L.
+2. Exit reasons: maximum-holding exits contribute -0.2155220410635395 net gross P&L and 0.9267456821877159 of all gross loss magnitude. Mean-reversion exits contribute 0.1840379595690351 and 0.07325431781228413 of gross losses. This is grouping by realized outcomes, not a causal effect of the 20-observation rule or a rule-change recommendation.
+3. Direction: LONG_V_SHORT_MA contributes -0.08649467549162784 with 0.6290728695794763 of gross losses; SHORT_V_LONG_MA contributes 0.055010593997123415 with 0.3709271304205238 of gross losses. Unequal counts and market periods limit comparison; neither direction is selected or removed.
+4. Loss concentration: the worst up-to-five losing trades account for 0.4270801181283452 of gross loss magnitude; 7 trades reach 50%. These are retrospective concentration diagnostics, not a fitted tail model or a counterfactual with losses removed.
+5. Transaction costs: actual charges are 0.04964163303690854 / 0.09676732034644356; gross-to-net cumulative equity drag is 0.04956737157667151 / 0.0966443149551802 at 5/10 bps. Costs worsen already negative gross P&L. Ratios to its absolute magnitude are not a fraction of profits consumed.
+6. OOS reliability: only four completed OOS trades exist, including one loser. No reliable out-of-sample profitability, tail-distribution or subgroup inference is available. Development observations must not be pooled with them to increase apparent evidence.
+Classification: C. evidence of unprofitable implementation (observed development sample only)
+
+[oos_2026: descriptive answers]
+1. Win/loss asymmetry: 3 winners versus 1 losers; average winner 0.012455840855663943, average loser -0.03812019539449574, payoff ratio 0.3267517578743175. Positive gross dollar P&L totals 0.03780543865470251, below gross loss magnitude 0.03956134610298783. Higher win frequency is offset by loss size. Trade returns use each trade's entry equity; dollar contributions, not an unweighted return sum, reconcile portfolio P&L.
+2. Exit reasons: maximum-holding exits contribute -0.03956134610298783 net gross P&L and 1.0 of all gross loss magnitude. Mean-reversion exits contribute 0.03780543865470251 and -0.0 of gross losses. This is grouping by realized outcomes, not a causal effect of the 20-observation rule or a rule-change recommendation.
+3. Direction: LONG_V_SHORT_MA contributes 0.03029810817129537 with -0.0 of gross losses; SHORT_V_LONG_MA contributes -0.03205401561958069 with 1.0 of gross losses. Unequal counts and market periods limit comparison; neither direction is selected or removed.
+4. Loss concentration: the worst up-to-five losing trades account for 1.0 of gross loss magnitude; 1 trades reach 50%. These are retrospective concentration diagnostics, not a fitted tail model or a counterfactual with losses removed.
+5. Transaction costs: actual charges are 0.004037042756248604 / 0.008062077016680103; gross-to-net cumulative equity drag is 0.003962956658018824 / 0.00791410702349505 at 5/10 bps. Costs worsen already negative gross P&L. Ratios to its absolute magnitude are not a fraction of profits consumed.
+6. OOS reliability: only four completed OOS trades exist, including one loser. No reliable out-of-sample profitability, tail-distribution or subgroup inference is available. Development observations must not be pooled with them to increase apparent evidence.
+Classification: D. insufficient evidence (four completed OOS trades)
+
+Full numerical diagnostics (separate sample objects; no pooled estimate):
+BEGIN_DIAGNOSTIC_SUMMARY_JSON
+{
+  "development": {
+    "sample_start": "2015-01-02",
+    "sample_end": "2025-12-31",
+    "observations": 2766,
+    "completed_trades": 52,
+    "terminal_open_trades": 0,
+    "winner_loser": {
+      "gross": {
+        "winning_trades": 31,
+        "losing_trades": 21,
+        "zero_return_trades": 0,
+        "win_rate": 0.5961538461538461,
+        "average_winner": 0.008412330122965488,
+        "median_winner": 0.00685332815193318,
+        "average_loser": -0.013736696031703683,
+        "median_loser": -0.01277915046032696,
+        "payoff_ratio": 0.6123983600969407,
+        "largest_winner": 0.024035765662432595,
+        "largest_loser": -0.03138531794351751
+      },
+      "net_5bps": {
+        "winning_trades": 31,
+        "losing_trades": 21,
+        "zero_return_trades": 0,
+        "win_rate": 0.5961538461538461,
+        "average_winner": 0.007402126914521038,
+        "median_winner": 0.005866025982060208,
+        "average_loser": -0.014744085682873685,
+        "median_loser": -0.013761410062636314,
+        "payoff_ratio": 0.502040416322264,
+        "largest_winner": 0.022993197523551334,
+        "largest_loser": -0.03242592911152242
+      },
+      "net_10bps": {
+        "winning_trades": 27,
+        "losing_trades": 25,
+        "zero_return_trades": 0,
+        "win_rate": 0.5192307692307693,
+        "average_winner": 0.007435720829704385,
+        "median_winner": 0.005288816776372718,
+        "average_loser": -0.013335832381142514,
+        "median_loser": -0.012442188327022818,
+        "payoff_ratio": 0.5575745568172287,
+        "largest_winner": 0.021950629384670517,
+        "largest_loser": -0.033466540279527335
+      }
+    },
+    "exit_reason": [
+      {
+        "exit_reason": "MAX_HOLDING",
+        "trade_count": 26,
+        "average_holding_observations": 20.0,
+        "average_gross_MAE": -0.015525124087973465,
+        "average_gross_MFE": 0.005213677539032293,
+        "gross_loss_magnitude": 0.26125225016796727,
+        "share_of_total_gross_losses": 0.9267456821877159,
+        "gross_win_rate": 0.3076923076923077,
+        "gross_average_return": -0.008442897806451103,
+        "gross_median_return": -0.008925253701889346,
+        "gross_pnl_contribution": -0.2155220410635395,
+        "net_5bps_win_rate": 0.3076923076923077,
+        "net_5bps_average_return": -0.00945821099000548,
+        "net_5bps_median_return": -0.00992560195733444,
+        "net_5bps_pnl_contribution": -0.23536621296818822,
+        "net_10bps_win_rate": 0.23076923076923078,
+        "net_10bps_average_return": -0.010473524173559918,
+        "net_10bps_median_return": -0.010925950212779978,
+        "net_10bps_pnl_contribution": -0.25427173775214806
+      },
+      {
+        "exit_reason": "MEAN_REVERSION",
+        "trade_count": 26,
+        "average_holding_observations": 7.846153846153846,
+        "average_gross_MAE": -0.004145070534864441,
+        "average_gross_MFE": 0.010334408670868,
+        "gross_loss_magnitude": 0.020650601055729752,
+        "share_of_total_gross_losses": 0.07325431781228413,
+        "gross_win_rate": 0.8846153846153846,
+        "gross_average_return": 0.007377960004380056,
+        "gross_median_return": 0.007234711026606333,
+        "gross_pnl_contribution": 0.1840379595690351,
+        "net_5bps_win_rate": 0.8846153846153846,
+        "net_5bps_average_return": 0.006375139259613356,
+        "net_5bps_median_return": 0.006221228674364809,
+        "net_5bps_pnl_contribution": 0.1543147598970123,
+        "net_10bps_win_rate": 0.8076923076923077,
+        "net_10bps_average_return": 0.00537231851484667,
+        "net_10bps_median_return": 0.0052077463221230635,
+        "net_10bps_pnl_contribution": 0.12614334130246352
+      }
+    ],
+    "direction": [
+      {
+        "direction": "LONG_V_SHORT_MA",
+        "trade_count": 28,
+        "average_holding_observations": 14.178571428571429,
+        "average_gross_MAE": -0.011367741369432251,
+        "average_gross_MFE": 0.006535875604671196,
+        "gross_loss_magnitude": 0.17733743556192724,
+        "share_of_total_gross_losses": 0.6290728695794763,
+        "gross_win_rate": 0.5357142857142857,
+        "gross_average_return": -0.003116685514624133,
+        "gross_median_return": 0.0015150789995294067,
+        "gross_pnl_contribution": -0.08649467549162784,
+        "net_5bps_win_rate": 0.5357142857142857,
+        "net_5bps_average_return": -0.004122339646874822,
+        "net_5bps_median_return": 0.0005200371824548577,
+        "net_5bps_pnl_contribution": -0.11151848159139738,
+        "net_10bps_win_rate": 0.4642857142857143,
+        "net_10bps_average_return": -0.005127993779125476,
+        "net_10bps_median_return": -0.00047500463461941367,
+        "net_10bps_pnl_contribution": -0.13525385368021892
+      },
+      {
+        "direction": "SHORT_V_LONG_MA",
+        "trade_count": 24,
+        "average_holding_observations": 13.625,
+        "average_gross_MAE": -0.008047012577070104,
+        "average_gross_MFE": 0.009218571855275592,
+        "gross_loss_magnitude": 0.10456541566176977,
+        "share_of_total_gross_losses": 0.3709271304205238,
+        "gross_win_rate": 0.6666666666666666,
+        "gross_average_return": 0.002482450481484521,
+        "gross_median_return": 0.00617516298668408,
+        "gross_pnl_contribution": 0.055010593997123415,
+        "net_5bps_win_rate": 0.6666666666666666,
+        "net_5bps_average_return": 0.0014694018800958247,
+        "net_5bps_median_return": 0.005144073999290177,
+        "net_5bps_pnl_contribution": 0.03046702852022145,
+        "net_10bps_win_rate": 0.5833333333333334,
+        "net_10bps_average_return": 0.00045635327870703624,
+        "net_10bps_median_return": 0.004112985011895942,
+        "net_10bps_pnl_contribution": 0.007125457230534302
+      }
+    ],
+    "tail_concentration": {
+      "net_gross_pnl": -0.031484081494504414,
+      "total_positive_gross_pnl": 0.25041876972919264,
+      "total_gross_loss_magnitude": 0.28190285122369696,
+      "best_up_to_5_trade_ids_by_pnl": [
+        35,
+        33,
+        8,
+        19,
+        10
+      ],
+      "best_up_to_5_pnl": 0.09327277414225874,
+      "best_up_to_5_share_of_signed_total_gross_pnl": -2.9625375654849457,
+      "best_up_to_5_winners_share_of_positive_gross_pnl": 0.37246718464085415,
+      "worst_up_to_5_losing_trade_ids_by_pnl": [
+        24,
+        52,
+        4,
+        48,
+        9
+      ],
+      "worst_up_to_5_gross_loss_magnitude": 0.12039510300133381,
+      "worst_up_to_5_share_of_total_gross_loss": 0.4270801181283452,
+      "trades_to_account_for_50pct_gross_losses": 7,
+      "trade_ids_to_account_for_50pct_gross_losses": [
+        24,
+        52,
+        4,
+        48,
+        9,
+        2,
+        28
+      ],
+      "completed_trade_return_std_ddof1": {
+        "gross": 0.012945476167332331,
+        "net_5bps": 0.012945564434925661,
+        "net_10bps": 0.012945711300584032
+      }
+    },
+    "transaction_cost_attribution": {
+      "gross_cumulative_completed_trade_pnl": -0.031484081494504414,
+      "net_5bps": {
+        "actual_transaction_costs": 0.04964163303690854,
+        "net_cumulative_completed_trade_pnl": -0.08105145307117592,
+        "cumulative_equity_drag_vs_gross": 0.04956737157667151,
+        "cost_dependent_sizing_pnl_difference": -7.426146023702812e-05,
+        "actual_costs_pct_of_abs_gross_result": 157.672165362593,
+        "equity_drag_pct_of_abs_gross_result": 157.43629549848407
+      },
+      "net_10bps": {
+        "actual_transaction_costs": 0.09676732034644356,
+        "net_cumulative_completed_trade_pnl": -0.1281283964496846,
+        "cumulative_equity_drag_vs_gross": 0.0966443149551802,
+        "cost_dependent_sizing_pnl_difference": -0.0001230053912633644,
+        "actual_costs_pct_of_abs_gross_result": 307.35316310032556,
+        "equity_drag_pct_of_abs_gross_result": 306.96247235940353
+      }
+    },
+    "classification": "C. evidence of unprofitable implementation (observed development sample only)"
+  },
+  "oos_2026": {
+    "sample_start": "2026-01-02",
+    "sample_end": "2026-09-04",
+    "observations": 170,
+    "completed_trades": 4,
+    "terminal_open_trades": 0,
+    "winner_loser": {
+      "gross": {
+        "winning_trades": 3,
+        "losing_trades": 1,
+        "zero_return_trades": 0,
+        "win_rate": 0.75,
+        "average_winner": 0.012455840855663943,
+        "median_winner": 0.011650658061277408,
+        "average_loser": -0.03812019539449574,
+        "median_loser": -0.03812019539449574,
+        "payoff_ratio": 0.3267517578743175,
+        "largest_winner": 0.018209534022307405,
+        "largest_loser": -0.03812019539449574
+      },
+      "net_5bps": {
+        "winning_trades": 3,
+        "losing_trades": 1,
+        "zero_return_trades": 0,
+        "win_rate": 0.75,
+        "average_winner": 0.011469669396431867,
+        "median_winner": 0.01066996012479593,
+        "average_loser": -0.039133672058033864,
+        "median_loser": -0.039133672058033864,
+        "payoff_ratio": 0.29308952605885663,
+        "largest_winner": 0.017224577969681354,
+        "largest_loser": -0.039133672058033864
+      },
+      "net_10bps": {
+        "winning_trades": 3,
+        "losing_trades": 1,
+        "zero_return_trades": 0,
+        "win_rate": 0.75,
+        "average_winner": 0.010483497937199568,
+        "median_winner": 0.009689262188313785,
+        "average_loser": -0.040147148721572434,
+        "median_loser": -0.040147148721572434,
+        "payoff_ratio": 0.26112683642627965,
+        "largest_winner": 0.016239621917055302,
+        "largest_loser": -0.040147148721572434
+      }
+    },
+    "exit_reason": [
+      {
+        "exit_reason": "MAX_HOLDING",
+        "trade_count": 1,
+        "average_holding_observations": 20.0,
+        "average_gross_MAE": -0.041644044996359014,
+        "average_gross_MFE": 0.003615376170761652,
+        "gross_loss_magnitude": 0.03956134610298783,
+        "share_of_total_gross_losses": 1.0,
+        "gross_win_rate": 0.0,
+        "gross_average_return": -0.03812019539449574,
+        "gross_median_return": -0.03812019539449574,
+        "gross_pnl_contribution": -0.03956134610298783,
+        "net_5bps_win_rate": 0.0,
+        "net_5bps_average_return": -0.039133672058033864,
+        "net_5bps_median_return": -0.039133672058033864,
+        "net_5bps_pnl_contribution": -0.040494573255462796,
+        "net_10bps_win_rate": 0.0,
+        "net_10bps_average_return": -0.040147148721572434,
+        "net_10bps_median_return": -0.040147148721572434,
+        "net_10bps_pnl_contribution": -0.041421896241157066
+      },
+      {
+        "exit_reason": "MEAN_REVERSION",
+        "trade_count": 3,
+        "average_holding_observations": 6.333333333333333,
+        "average_gross_MAE": -0.0013868626549357914,
+        "average_gross_MFE": 0.012455840855663957,
+        "gross_loss_magnitude": -0.0,
+        "share_of_total_gross_losses": -0.0,
+        "gross_win_rate": 1.0,
+        "gross_average_return": 0.012455840855663943,
+        "gross_median_return": 0.011650658061277408,
+        "gross_pnl_contribution": 0.03780543865470251,
+        "net_5bps_win_rate": 1.0,
+        "net_5bps_average_return": 0.011469669396431867,
+        "net_5bps_median_return": 0.01066996012479593,
+        "net_5bps_pnl_contribution": 0.03477570914915865,
+        "net_10bps_win_rate": 1.0,
+        "net_10bps_average_return": 0.010483497937199568,
+        "net_10bps_median_return": 0.009689262188313785,
+        "net_10bps_pnl_contribution": 0.0317518817693767
+      }
+    ],
+    "direction": [
+      {
+        "direction": "LONG_V_SHORT_MA",
+        "trade_count": 2,
+        "average_holding_observations": 8.0,
+        "average_gross_MAE": -0.002080293982403687,
+        "average_gross_MFE": 0.014930096041792363,
+        "gross_loss_magnitude": -0.0,
+        "share_of_total_gross_losses": -0.0,
+        "gross_win_rate": 1.0,
+        "gross_average_return": 0.014930096041792407,
+        "gross_median_return": 0.014930096041792407,
+        "gross_pnl_contribution": 0.03029810817129537,
+        "net_5bps_win_rate": 1.0,
+        "net_5bps_average_return": 0.013947269047238642,
+        "net_5bps_median_return": 0.013947269047238642,
+        "net_5bps_pnl_contribution": 0.028261239054340304,
+        "net_10bps_win_rate": 1.0,
+        "net_10bps_average_return": 0.012964442052684544,
+        "net_10bps_median_return": 0.012964442052684544,
+        "net_10bps_pnl_contribution": 0.026230272063147132
+      },
+      {
+        "direction": "SHORT_V_LONG_MA",
+        "trade_count": 2,
+        "average_holding_observations": 11.5,
+        "average_gross_MAE": -0.020822022498179507,
+        "average_gross_MFE": 0.005561353327084396,
+        "gross_loss_magnitude": 0.03956134610298783,
+        "share_of_total_gross_losses": 1.0,
+        "gross_win_rate": 0.5,
+        "gross_average_return": -0.015306432455544361,
+        "gross_median_return": -0.015306432455544361,
+        "gross_pnl_contribution": -0.03205401561958069,
+        "net_5bps_win_rate": 0.5,
+        "net_5bps_average_return": -0.016309600981607775,
+        "net_5bps_median_return": -0.016309600981607775,
+        "net_5bps_pnl_contribution": -0.03398010316064445,
+        "net_10bps_win_rate": 0.5,
+        "net_10bps_average_return": -0.01731276950767141,
+        "net_10bps_median_return": -0.01731276950767141,
+        "net_10bps_pnl_contribution": -0.03590028653492751
+      }
+    ],
+    "tail_concentration": {
+      "net_gross_pnl": -0.0017559074482853196,
+      "total_positive_gross_pnl": 0.03780543865470251,
+      "total_gross_loss_magnitude": 0.03956134610298783,
+      "best_up_to_5_trade_ids_by_pnl": [
+        2,
+        3,
+        1,
+        4
+      ],
+      "best_up_to_5_pnl": -0.0017559074482853196,
+      "best_up_to_5_share_of_signed_total_gross_pnl": 1.0,
+      "best_up_to_5_winners_share_of_positive_gross_pnl": 1.0,
+      "worst_up_to_5_losing_trade_ids_by_pnl": [
+        4
+      ],
+      "worst_up_to_5_gross_loss_magnitude": 0.03956134610298783,
+      "worst_up_to_5_share_of_total_gross_loss": 1.0,
+      "trades_to_account_for_50pct_gross_losses": 1,
+      "trade_ids_to_account_for_50pct_gross_losses": [
+        4
+      ],
+      "completed_trade_return_std_ddof1": {
+        "gross": 0.02566899972973684,
+        "net_5bps": 0.02568291346720779,
+        "net_10bps": 0.02569682791271445
+      }
+    },
+    "transaction_cost_attribution": {
+      "gross_cumulative_completed_trade_pnl": -0.0017559074482853196,
+      "net_5bps": {
+        "actual_transaction_costs": 0.004037042756248604,
+        "net_cumulative_completed_trade_pnl": -0.005718864106304143,
+        "cumulative_equity_drag_vs_gross": 0.003962956658018824,
+        "cost_dependent_sizing_pnl_difference": -7.408609822977946e-05,
+        "actual_costs_pct_of_abs_gross_result": 229.91204691288604,
+        "equity_drag_pct_of_abs_gross_result": 225.69279843813717
+      },
+      "net_10bps": {
+        "actual_transaction_costs": 0.008062077016680103,
+        "net_cumulative_completed_trade_pnl": -0.00967001447178037,
+        "cumulative_equity_drag_vs_gross": 0.00791410702349505,
+        "cost_dependent_sizing_pnl_difference": -0.00014796999318505283,
+        "actual_costs_pct_of_abs_gross_result": 459.1402026657436,
+        "equity_drag_pct_of_abs_gross_result": 450.71322131604035
+      }
+    },
+    "classification": "D. insufficient evidence (four completed OOS trades)"
+  }
+}
+END_DIAGNOSTIC_SUMMARY_JSON
+
+All four OOS trades (returns/excursions in decimals):
+trade_id,entry_signal_date,entry_execution_date,exit_signal_date,exit_execution_date,direction,exit_reason,holding_observations,entry_zscore,exit_zscore,gross_trade_return,net_5bps_trade_return,net_10bps_trade_return,gross_MAE,gross_MFE
+
+1,2026-01-05,2026-01-06,2026-01-08,2026-01-09,SHORT_V_LONG_MA,MEAN_REVERSION,3,2.1874280344178905,0.32214932010423725,0.007507330483407015,0.006514470094818314,0.005521609706229613,0.0,0.007507330483407139
+
+2,2026-01-13,2026-01-14,2026-01-26,2026-01-27,LONG_V_SHORT_MA,MEAN_REVERSION,8,-2.396799430070498,-0.2882660143123549,0.018209534022307405,0.017224577969681354,0.016239621917055302,0.0,0.018209534022307575
+
+3,2026-01-30,2026-02-02,2026-02-11,2026-02-12,LONG_V_SHORT_MA,MEAN_REVERSION,8,-2.8485441547950834,-0.3571569417367168,0.011650658061277408,0.01066996012479593,0.009689262188313785,-0.004160587964807374,0.011650658061277151
+
+4,2026-04-23,2026-04-24,2026-05-21,2026-05-22,SHORT_V_LONG_MA,MAX_HOLDING,20,2.687196371429071,1.7813624396063485,-0.03812019539449574,-0.039133672058033864,-0.040147148721572434,-0.041644044996359014,0.003615376170761652
+
+
+Validation:
+PASS: ordered/unique/aligned dates, finite positive prices, completed ledger schema, trade identities and saved signal dates.
+PASS: unchanged authoritative engine.verify_scenario validated saved daily accounting for both samples and all three costs; simulate was never called.
+PASS: fixed units, next-close fills, holding periods, actual-only costs, cash/equity, and original cumulative performance reconcile.
+PASS: every excursion path reconciles to authoritative daily P&L cumsum and its ledger endpoint.
+PASS: exit/direction contributions add back to original P&L; cost impact reconciles including cost-dependent sizing.
+PASS: 52 development and four OOS completed trades matched across costs. Neither saved sample has a terminal open trade.
+PASS: CSV round trips preserve exact stored trade returns/diagnostic values; all protected files retained their hashes.
+
+Methodological caveats:
+- These groups, excursions and rankings are descriptive after observing outcomes; no causal explanation or future predictive significance is established.
+- Four OOS trades cannot support reliable subgroup comparisons or generalization. One loss supplies all observed OOS losses by construction.
+- A high win rate alone ignores payoff asymmetry, trade sizing, compounding and costs. Completed-trade P&L sequence excludes within-trade drawdowns.
+- Mean reversion of a rolling log-price residual is not identical to profit on equal-dollar fixed units; beta and spread definitions differ from executable sizing.
+- Adjusted-close excursions miss intraday extrema; synthetic fractional units, short availability and next-close fills remain assumptions.
+- Borrow fees, financing, taxes, market impact and margin/auction feasibility remain unmodeled; no new fee model was added.
+- Prior pair selection, adjusted multiplicity non-significance and beta instability remain relevant; historical adjustments lack verified point-in-time vintages.
+- Development classification C describes loss in the observed implementation/sample, not proof of negative expected future returns.
+- OOS classification D does not hide its negative gross/net outcome. No robust profitable implementation is established.
+
+Reproducibility:
+Python: 3.13.14
+Packages: numpy==2.5.1, pandas==3.0.5, matplotlib==3.11.1
+Input SHA-256 .gitignore: 41ce733982fefe14ad3ba3db489690f78b29e7e4cc95c285b58aad47a4ddede5
+Input SHA-256 analyze_pair.py: c5cb0abe9ce7e3aa5c4a801f3bba9a10e89bf928fad5da472a6cf5ebc1277733
+Input SHA-256 analyze_v_ma_failure_modes.py: 6af48d2503706ea8eccc3672b77db888ea489524a0ff949f2bbf2d6306d36b64
+Input SHA-256 analyze_v_ma_rolling_stability.py: d7fd99cb7f6e6cf76b602558a02c1b2fa4c8be0e61a3abee347f7eb703115959
+Input SHA-256 backtest_v_ma_development.py: cfcdc1508aba37b98aad9657274b226f3382ba7161b489e219fb681254b28a45
+Input SHA-256 backtest_v_ma_development_fixed_units.py: 18d5c81992b149dec5c5a0ac1a6e519ed24286c1c35d24f64ae321e243a5b5a6
+Input SHA-256 backtest_v_ma_oos_2026_fixed_units.py: 11bde25228fc8c678db5ace8ab5e1e4106e39becfdac78d1968fa26eeb61c997
+Input SHA-256 build_v_ma_signals.py: d6024c8dd8adbf02152802f2aba3f062a84459097af3b7c4bafe22087095dda9
+Input SHA-256 build_v_ma_signals_oos_2026.py: e4551515211f2b2adc2a69947191278e658d35c0c0deacaed8e38b229d518ef5
+Input SHA-256 data/hd_low_prices.csv: 74f47e5292779604a446e0bcb819a7048ab0d13e01ede301561988b226fc7cba
+Input SHA-256 data/hd_low_prices.metadata.json: 18e6f891935de772cbeec7ca630464340db145c656fb8bc530769ae1b054167c
+Input SHA-256 data/ko_pep_pair_analysis.csv: 9ddef7dcef5903382806d7cc5a11295d5daef8999d8b4173791fb3c39b5e64bc
+Input SHA-256 data/ko_pep_prices.csv: 49390fef377857ca85e7487704fd59a383287d588a815821fefa073102a72673
+Input SHA-256 data/ma_oos_2026_tiingo_raw.json: 2e9d28b5e7a606eefc3be6fcefcc17e536b63a4406e92189175781745bd6f99c
+Input SHA-256 data/ups_fdx_prices.csv: fa61f8f70cd4dbf02a0595eb510c8c9ccf3a211fc2ad4d97dae71be3bd212025
+Input SHA-256 data/ups_fdx_prices.metadata.json: 81f65174f03b56d9a731f61d994039bbef95ff95a1878b40a410b84575b96385
+Input SHA-256 data/v_ma_prices.csv: fad8435aa808cb11d76b131c341aacfede0d3168a4034b2fafcdbbb44b173670
+Input SHA-256 data/v_ma_prices.metadata.json: 8161515f10ffe1b0bc42408d65acf273c76416edfb96e4ef4a79bfe6d6ecfac2
+Input SHA-256 data/v_ma_prices_oos_2026.csv: 91d32f83783d66c7905984d7b22ab5de5b81768d71c692d930082767f40bdd1f
+Input SHA-256 data/v_ma_prices_oos_2026.metadata.json: a54469e3d17d14c688fa6e76a07562741018e06653cbe7ab25e966d5342cdd07
+Input SHA-256 data/v_ma_signals_development.csv: d5316ae8b35223bd3d742a7170584c1f28a3759210706fb021f01142782bd294
+Input SHA-256 data/v_ma_signals_oos_2026.csv: 299cd635651a61b0ae7b0e1badfa31c576ed4a78acf5860c6ef38011a03989cc
+Input SHA-256 data/v_ma_signals_oos_2026.metadata.json: 5b3b2de5d3fcea55beb15ff00845079feebc11cec63101752acb6dbcc4367433
+Input SHA-256 data/v_oos_2026_tiingo_raw.json: fff43ef9f1204a6dc0f5d27994495f6337a3faa1447d94ea98d8b2a693e19ee2
+Input SHA-256 data/xom_cvx_prices.csv: 6c52b217e1756f29712ae98f748d0b67c6d25c257b8a52fe46c5528e41a501b3
+Input SHA-256 data/xom_cvx_prices.metadata.json: aa2f2ed48f022478d4aa1ad99cafeb6e4e8bd044406bb0f7ce0cc2308ae2974c
+Input SHA-256 download_data_tiingo.py: 53eed72aa9d86b0b0f0594bbc5621de1b88b12fe68c167bda18d755cc9966de4
+Input SHA-256 download_data_yfinance.py: 8b5873a09cc564ce8507a4993a7b070bd80fbabc081be1c0926aef7998f376f6
+Input SHA-256 main.py: 3004cec4bc768b888c025590948fa9300665952265879e6b28b54c9b255b4c1a
+Input SHA-256 PROJECT_STATE.md: 57d970d1a028f0b129eb128d308b499307b69a55e45e99de201f93941dd918d3
+Input SHA-256 README.md: 1dbc9b58efd29c84ccd6b83e055900a8299289b15400748ab992a20b21747575
+Input SHA-256 requirements.txt: b9e7fb3951c4f6de55eec92e3f755d6d896357b6c6af550e6650d679693e9553
+Input SHA-256 results/candidate_pair_cointegration_report.txt: 4716e4e452334ac88d7471c5803941d22e682c6d9de65a76e15d8788f40b7f57
+Input SHA-256 results/candidate_pair_cointegration_summary.csv: 2135a47c563b98a2e7416c3e15101b5bfd2502fe1b1061488ed657f0b3e49b84
+Input SHA-256 results/ko_pep_cointegration_results.txt: 6cb578430e4a0c15704aa95310f562a02fc8fab8984e5f3f750256965cbc5826
+Input SHA-256 results/ko_pep_log_price_scatter.png: ff18f92554d7be1dfad8305c6b3e51f2571272b8ee851973e1e57b2922d5234f
+Input SHA-256 results/ko_pep_normalized_prices.png: edbbab5cf5bc3e8e33a8be6f32fd2c82cb38a4fb0324c7ee8ced3535771e6636
+Input SHA-256 results/ko_pep_spread.png: c0bfbf92effb8048c0dfc548f643c00bf249f83a49409a5f1e0675917cad5b87
+Input SHA-256 results/multiple_testing_adjustment.csv: a185e03f6df061e7999398e80ef48f012b294aa602d68cc5578aa32f47f706d4
+Input SHA-256 results/v_ma_development_backtest.csv: 4741342e1476aedc009f812302cc5d3a1f4b3ba9f2adf92de73e606792b866a0
+Input SHA-256 results/v_ma_development_backtest_report.txt: 346c0a166f8a365bfb81091083444b95e41a541edc75deb9f99e2e714b74c7e6
+Input SHA-256 results/v_ma_development_drawdown.png: cbf4fd899eb7b281526cc98f3dfc609580474b71a6ef027da928ea0c9e7feed1
+Input SHA-256 results/v_ma_development_equity_curve.png: 9c4176861d7e1c2c05684374098d16818bfd5bf1646c8d23b78004dae9ad69cd
+Input SHA-256 results/v_ma_development_fixed_units_backtest.csv: 62e3d5a361cf003968415ac1a9971c6241851c496289ecb6e07f36b8b51b9c67
+Input SHA-256 results/v_ma_development_fixed_units_drawdown.png: b2f85f3867e47c22df4fd04af76a3a15e0268814ddde13e14ab9a23cd106709f
+Input SHA-256 results/v_ma_development_fixed_units_equity_curve.png: 578b494a233d9781aab40c3da6fae2cb37f109b9f54afaac9171eaf771494df3
+Input SHA-256 results/v_ma_development_fixed_units_report.txt: 60ad1d83dbcd0b35a9d00529a37d0e7fd89c1a482027ee792bc4fe5905800756
+Input SHA-256 results/v_ma_development_fixed_units_trades.csv: 4a54dde45fd112ed1f172863b1db0ed5f86676bae160527d9a0d1b6e9fc50fe0
+Input SHA-256 results/v_ma_development_trades.csv: 56137a700ce0fd127617810f73cae7564341c4d5abdadb993da8468444416d50
+Input SHA-256 results/v_ma_development_zscore.png: 0e03511e8bd21f6fd5f9ce951dfdf2607935e35d15dad4f5e4df296c9e0ba233
+Input SHA-256 results/v_ma_normalized_prices.png: d6b010de6a7acb02425be0d3363fd60cacee3984cc2b905268d14994c1886f1b
+Input SHA-256 results/v_ma_oos_2026_backtest.csv: 37c3b1d99d57603d4ac965291955a3d2116925bcd4a6c290748b80357a5959aa
+Input SHA-256 results/v_ma_oos_2026_backtest_report.txt: ee3383577eca940e70978f8655ed92b94af173203e291a809b3a5a1fdcdea4cd
+Input SHA-256 results/v_ma_oos_2026_drawdown.png: 726ca68f2f158eff450d32e537acdfe565aa3676c0e96f72c9bb9b82b056be1f
+Input SHA-256 results/v_ma_oos_2026_equity_curve.png: a91b9e92a77d4728fe3e99ada987c5417cadf9a562c52581e7ba2ea796aa0dff
+Input SHA-256 results/v_ma_oos_2026_freeze_audit.json: 14839b68ca8767a386ef9cc9892279c03e0539400b048ea6b239ecdeb1cbeb3a
+Input SHA-256 results/v_ma_oos_2026_signal_report.txt: c0af9a7880151a600793d231c6dbfcde5de4f8aa1147c0fac48cfc158bf69309
+Input SHA-256 results/v_ma_oos_2026_trades.csv: 27538be2d5a1276ee70bb0b84212a5e5df38e7a7945c6d5ae0d1a394966d02c4
+Input SHA-256 results/v_ma_robustness_report.txt: 9a43b5d1ed6be93d0a559b37243623586203f71048892a9754615f19eff26983
+Input SHA-256 results/v_ma_rolling_beta.png: 315fcb2b04497cdd63204d12e317a6d051735ee278c049395c6ecabde39df2c8
+Input SHA-256 results/v_ma_rolling_cointegration_pvalue.png: 0fbbc7739a96a4571966d744d95c18319a1b9ff3b7a76a4c59b10ff103f8a637
+Input SHA-256 results/v_ma_rolling_stability.csv: ba5de05eff842b43304045e227c9ce72865f5ba98b5364e199a244a7a967d0ea
+Input SHA-256 results/v_ma_rolling_stability_report.txt: 10944e61d9c8cdd1e0121c3a5696da1a8ad5dbc3d55e406c93ed80fe32f78fa9
+Input SHA-256 results/v_ma_signal_generation_report.txt: c3eef568a832f1c3d5177f0e73b6bdeddd6f866452ecab96dab5b37f2438fa4a
+Input SHA-256 results/v_ma_spread.png: 133ff0f561132250845a43018f52c39cbcbcc467f2bd0df88baa42e61533f8ac
+Input SHA-256 STRATEGY_SPEC_VMA.md: bb880d89a1934f2f5eb01dcff29f5732bb19a49fae33bf8bec4e10683be4fbea
+Input SHA-256 test_candidate_pairs.py: d09ffa2f083a57f020e60e57d190d83161dd3cbe413ac9e6f2271a0699509067
+Input SHA-256 test_cointegration.py: a79db12f5b405d463433c8be71036e5c9c60cdf42987d60548b824d50ea2b369
+Input SHA-256 test_stationarity.py: ad0e7aa105ec0bc596aca00940c39424c80c47011104499fee8af64e2bced274
+Input SHA-256 test_v_ma_robustness.py: cb80bddb6e6c4d40c678733ca4a87bbe18deb266886034817afb58f870687944
+Input SHA-256 visualize_prices.py: bf83cef729d2b4d254b6c3bc20f8ddf1187813310a1691c19fcfc4bb3d0c9b8c
+
+Warnings/errors:
+None during diagnostic validation, computation, CSV reconciliation or plotting.
+
+Created files:
+- analyze_v_ma_failure_modes.py
+- results/v_ma_failure_mode_diagnostics.txt
+- results/v_ma_trade_diagnostics_development.csv
+- results/v_ma_trade_diagnostics_oos_2026.csv
+- results/v_ma_trade_return_distribution_development.png
+- results/v_ma_trade_pnl_sequence_development.png
+- results/v_ma_trade_returns_oos_2026.png
+
+Next approved research step: Review the diagnostic evidence and decide whether to close the V/MA study as a negative-result research case, continue collecting future OOS observations, or begin a separately pre-specified next research extension.
+None of those choices was implemented. The frozen strategy and all previous evaluation artifacts are unchanged.
